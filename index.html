@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>GymFit | Beleza que acompanha seu movimento</title>
+    <meta name="description" content="Moda fitness feminina que inspira mulheres a se movimentarem com confiança, bem-estar e estilo. @usegymfit_">
+
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gf: {
+                            blush: '#F6D7D9',
+                            nude: '#EAD9D3',
+                            mauve: '#A47C80',
+                            mauveDark: '#8C6569',
+                            black: '#1E1E1E',
+                            offwhite: '#FAF7F5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos Customizados Mínimos para Animações e Scrollbar -->
+    <style>
+        :root {
+            --gf-blush: #F6D7D9;
+            --gf-nude: #EAD9D3;
+            --gf-mauve: #A47C80;
+            --gf-mauve-dark: #8E6569;
+            --gf-black: #1E1E1E;
+            --gf-offwhite: #FAF7F5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--gf-offwhite);
+            color: var(--gf-black);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ocultar barra de rolagem nos chips horizontais mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animação suave de entrada */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+        /* Pulso sutil para badge de novos pedidos */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 1.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gf-offwhite text-gf-black antialiased selection:bg-gf-blush selection:text-gf-black">
+
+    <!-- ===================================================================== -->
+    <!-- CABEÇALHO FIXO COMPACTO                                               -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-gf-offwhite/90 backdrop-blur-md border-b border-gf-nude/70 transition-all">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- Logo com fallback elegante em monograma GF -->
+            <a href="#topo" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="relative w-10 h-10 rounded-full bg-gf-blush border border-gf-mauve/30 flex items-center justify-center overflow-hidden shadow-sm">
+                    <img
+                        src="assets/logo-gf.png"
+                        alt="Logo GymFit"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <span style="display:none;" class="w-full h-full items-center justify-center font-bold text-sm tracking-tighter text-gf-black">
+                        GF
+                    </span>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-bold text-lg tracking-wider text-gf-black">GymFit</span>
+                    <span class="block text-[10px] font-medium tracking-widest text-gf-mauve uppercase">@usegymfit_</span>
+                </div>
+            </a>
+
+            <!-- Ações do Cabeçalho (Busca + Sacola) -->
+            <div class="flex items-center gap-1.5">
+                <button
+                    id="headerSearchBtn"
+                    type="button"
+                    aria-label="Buscar peças"
+                    class="w-11 h-11 rounded-full flex items-center justify-center text-gf-black hover:bg-gf-blush/50 active:scale-95 transition"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </button>
+
+                <button
+                    id="openCartBtn"
+                    type="button"
+                    aria-label="Abrir sacola"
+                    class="relative w-11 h-11 rounded-full flex items-center justify-center text-gf-black hover:bg-gf-blush/50 active:scale-95 transition"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span
+                        id="cartBadge"
+                        class="hidden absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gf-mauve text-white text-[10px] font-bold flex items-center justify-center shadow-sm"
+                    >0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL                                                    -->
+    <!-- ===================================================================== -->
+    <main id="topo" class="pt-16">
+
+        <!-- BANNER HERO -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-gf-blush via-gf-nude to-gf-blush/80 border-b border-gf-nude">
+            <!-- Detalhes decorativos sutis -->
+            <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/30 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-gf-mauve/15 blur-2xl pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto px-5 py-12 sm:py-16 md:py-20 text-center relative z-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/75 backdrop-blur-sm text-gf-mauve text-xs font-semibold tracking-widest uppercase mb-4 shadow-sm">
+                    @usegymfit_
+                </span>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gf-black leading-tight tracking-tight mb-4">
+                    Beleza que acompanha seu movimento
+                </h1>
+                <p class="text-sm sm:text-base text-gf-black/80 max-w-xl mx-auto mb-7 leading-relaxed">
+                    Moda fitness pensada para inspirar mulheres a se movimentarem com confiança, conforto absoluto, bem-estar e estilo em cada treino.
+                </p>
+                <a
+                    href="#catalogo"
+                    class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white font-semibold text-sm tracking-wide shadow-md hover:shadow-lg active:scale-95 transition"
+                >
+                    <span>Explorar Coleção</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE BUSCA E FILTROS -->
+        <section id="catalogo" class="max-w-6xl mx-auto px-4 pt-7 pb-3">
+            <!-- Barra de Pesquisa -->
+            <div class="relative mb-4">
+                <span class="absolute inset-y-0 left-4 flex items-center text-gf-mauve pointer-events-none">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </span>
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Buscar por conjunto, legging, top..."
+                    class="w-full min-h-[48px] pl-12 pr-4 py-3 rounded-2xl bg-white border border-gf-nude text-sm text-gf-black placeholder:text-gf-black/45 focus:outline-none focus:ring-2 focus:ring-gf-mauve/50 focus:border-gf-mauve shadow-sm transition"
+                >
+            </div>
+
+            <!-- Filtros por Tipo de Peça (Chips Roláveis) -->
+            <div class="mb-3">
+                <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Filtros Secundários: Tamanho, Cor e Limpar -->
+            <div class="bg-white rounded-2xl border border-gf-nude/80 p-3.5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gf-black/70">Filtrar por Tamanho e Cor</span>
+                    <button
+                        id="clearFiltersBtn"
+                        type="button"
+                        class="hidden text-xs font-semibold text-gf-mauve hover:text-gf-mauveDark underline underline-offset-2 py-1 px-2 rounded-lg active:scale-95 transition"
+                    >
+                        Limpar filtros
+                    </button>
+                </div>
+
+                <!-- Tamanhos -->
+                <div class="flex items-center gap-1.5 flex-wrap" id="sizeFilters">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <!-- Cores -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1" id="colorFilters">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Contador de Resultados -->
+            <div class="flex items-center justify-between mt-5 mb-3">
+                <h2 class="text-base sm:text-lg font-bold text-gf-black">Nossa Vitrine</h2>
+                <span id="resultsCount" class="text-xs font-medium text-gf-black/60">Carregando...</span>
+            </div>
+        </section>
+
+        <!-- GRADE DE PRODUTOS (2 colunas mobile, 3-4 desktop) -->
+        <section class="max-w-6xl mx-auto px-4 pb-16">
+            <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+                <!-- Cards renderizados dinamicamente -->
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-gf-nude">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gf-blush/60 flex items-center justify-center text-gf-mauve">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </div>
+                <p class="font-semibold text-gf-black mb-1">Nenhuma peça encontrada</p>
+                <p class="text-xs text-gf-black/60 mb-4">Tente ajustar sua busca ou limpar os filtros selecionados.</p>
+                <button
+                    id="emptyClearBtn"
+                    type="button"
+                    class="min-h-[44px] px-5 py-2 rounded-full bg-gf-mauve text-white text-xs font-semibold hover:bg-gf-mauveDark transition"
+                >
+                    Ver todas as peças
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ COM ACESSO DISCRETO AO PAINEL ADMIN                            -->
+    <!-- ===================================================================== -->
+    <footer class="bg-gf-nude/50 border-t border-gf-nude py-8 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-bold text-base tracking-wider text-gf-black">GymFit</p>
+                <p class="text-xs text-gf-black/70 mt-0.5">Beleza que acompanha seu movimento • @usegymfit_</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-gf-black/50">© 2026 GymFit</span>
+                <!-- Botão discreto de cadeado para abrir o Painel Admin -->
+                <button
+                    id="openAdminBtn"
+                    type="button"
+                    title="Acesso Administrativo"
+                    aria-label="Painel Administrativo"
+                    class="w-10 h-10 rounded-full flex items-center justify-center text-gf-black/40 hover:text-gf-mauve hover:bg-white/70 transition"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE DETALHES DO PRODUTO                                          -->
+    <!-- ===================================================================== -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-gf-offwhite w-full sm:max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-fade-in">
+            <!-- Topo Modal -->
+            <div class="flex items-center justify-between px-5 py-3.5 bg-white border-b border-gf-nude">
+                <span id="modalProductCategory" class="text-xs font-semibold uppercase tracking-widest text-gf-mauve">Categoria</span>
+                <button id="closeProductModal" type="button" aria-label="Fechar" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gf-blush/50 text-gf-black transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Corpo Rolável -->
+            <div class="overflow-y-auto p-5 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Galeria de Fotos -->
+                    <div class="space-y-2.5">
+                        <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-gf-nude/40 border border-gf-nude">
+                            <img id="modalMainImage" src="" alt="" class="w-full h-full object-cover">
+                            <span id="modalSoldOutBadge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-gf-black/85 text-white text-[11px] font-bold tracking-wider uppercase">
+                                ESGOTADO
+                            </span>
+                            <span id="modalLowStockBadge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-500/95 text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
+                                ÚLTIMAS PEÇAS
+                            </span>
+                        </div>
+                        <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                            <!-- Miniaturas -->
+                        </div>
+                    </div>
+
+                    <!-- Informações e Seleções -->
+                    <div class="flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 id="modalProductName" class="text-xl font-bold text-gf-black leading-snug"></h3>
+                            <p id="modalProductPrice" class="text-2xl font-bold text-gf-mauve mt-1.5"></p>
+                            <p id="modalProductDesc" class="text-xs sm:text-sm text-gf-black/75 mt-3 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Seleção de Cor -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gf-black">Cor</span>
+                                <span id="selectedColorLabel" class="text-xs font-medium text-gf-mauve">Selecione</span>
+                            </div>
+                            <div id="modalColors" class="flex items-center flex-wrap gap-2.5">
+                                <!-- Bolinhas de cores -->
+                            </div>
+                        </div>
+
+                        <!-- Seleção de Tamanho -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gf-black">Tamanho</span>
+                                <span id="selectedSizeLabel" class="text-xs font-medium text-gf-mauve">Selecione</span>
+                            </div>
+                            <div id="modalSizes" class="flex items-center flex-wrap gap-2">
+                                <!-- Botões de tamanho -->
+                            </div>
+                        </div>
+
+                        <!-- Tabela de Medidas Retrátil -->
+                        <div class="border border-gf-nude rounded-2xl bg-white overflow-hidden">
+                            <button
+                                id="toggleSizeGuideBtn"
+                                type="button"
+                                class="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-gf-black hover:bg-gf-blush/30 transition"
+                            >
+                                <span class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-gf-mauve" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18"/>
+                                    </svg>
+                                    Tabela de Medidas (cm)
+                                </span>
+                                <svg id="sizeGuideChevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="sizeGuideContent" class="hidden px-3 pb-3 pt-1">
+                                <table class="w-full text-[11px] text-center border-collapse">
+                                    <thead>
+                                        <tr class="bg-gf-blush/50 text-gf-black font-semibold">
+                                            <th class="py-1.5 rounded-l-lg">Tam</th>
+                                            <th class="py-1.5">Busto</th>
+                                            <th class="py-1.5">Cintura</th>
+                                            <th class="py-1.5 rounded-r-lg">Quadril</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gf-nude/60 text-gf-black/80">
+                                        <tr><td class="py-1.5 font-semibold">PP</td><td>78-82</td><td>60-64</td><td>86-90</td></tr>
+                                        <tr><td class="py-1.5 font-semibold">P</td><td>83-87</td><td>65-69</td><td>91-95</td></tr>
+                                        <tr><td class="py-1.5 font-semibold">M</td><td>88-92</td><td>70-74</td><td>96-100</td></tr>
+                                        <tr><td class="py-1.5 font-semibold">G</td><td>93-98</td><td>75-80</td><td>101-106</td></tr>
+                                        <tr><td class="py-1.5 font-semibold">GG</td><td>99-105</td><td>81-87</td><td>107-113</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Botão Adicionar à Sacola -->
+                        <button
+                            id="addToCartBtn"
+                            type="button"
+                            class="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white font-semibold text-sm tracking-wide shadow-md active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Adicionar à Sacola
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CARRINHO LATERAL (DRAWER)                                             -->
+    <!-- ===================================================================== -->
+    <div id="cartDrawerOverlay" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
+        <aside class="w-full max-w-md bg-gf-offwhite h-full flex flex-col shadow-2xl animate-fade-in">
+            <!-- Cabeçalho da Sacola -->
+            <div class="flex items-center justify-between px-5 py-4 bg-white border-b border-gf-nude">
+                <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-base text-gf-black">Sua Sacola</h3>
+                    <span id="drawerItemCount" class="px-2 py-0.5 rounded-full bg-gf-blush text-gf-black text-xs font-bold">0</span>
+                </div>
+                <button id="closeCartBtn" type="button" aria-label="Fechar sacola" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gf-blush/50 text-gf-black transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Lista de Itens -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <!-- Rodapé com Cupom, Totais e Checkout -->
+            <div id="cartFooter" class="hidden bg-white border-t border-gf-nude p-4 space-y-3.5">
+                <!-- Campo de Cupom -->
+                <div class="space-y-1.5">
+                    <div class="flex gap-2">
+                        <input
+                            id="couponInput"
+                            type="text"
+                            placeholder="Cupom (ex: GYMFIT10)"
+                            class="flex-1 min-h-[42px] px-3.5 rounded-xl bg-gf-offwhite border border-gf-nude text-xs uppercase placeholder:normal-case focus:outline-none focus:border-gf-mauve"
+                        >
+                        <button
+                            id="applyCouponBtn"
+                            type="button"
+                            class="min-h-[42px] px-4 rounded-xl bg-gf-blush hover:bg-gf-mauve hover:text-white text-gf-black text-xs font-semibold transition"
+                        >
+                            Aplicar
+                        </button>
+                    </div>
+                    <div id="couponFeedback" class="hidden flex items-center justify-between text-[11px] px-1">
+                        <span id="couponFeedbackText"></span>
+                        <button id="removeCouponBtn" type="button" class="hidden text-gf-black/60 hover:text-red-600 underline font-medium">Remover</button>
+                    </div>
+                </div>
+
+                <!-- Resumo de Valores -->
+                <div class="space-y-1 text-xs border-t border-gf-nude/60 pt-3">
+                    <div class="flex justify-between text-gf-black/70">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">R$ 0,00</span>
+                    </div>
+                    <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-700 font-medium">
+                        <span>Desconto</span>
+                        <span id="cartDiscount">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-gf-black pt-1">
+                        <span>Total</span>
+                        <span id="cartTotal">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <!-- Botão Finalizar no WhatsApp -->
+                <button
+                    id="checkoutBtn"
+                    type="button"
+                    class="w-full min-h-[48px] py-3 px-5 rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white font-semibold text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-2"
+                >
+                    <span>Finalizar Compra no WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIRMAÇÃO DO PEDIDO (WHATSAPP)                             -->
+    <!-- ===================================================================== -->
+    <div id="orderConfirmModal" class="hidden fixed inset-0 z-[55] flex items-center justify-center bg-black/55 backdrop-blur-xs p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl space-y-4 animate-fade-in">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-gf-black">Pedido Registrado!</h3>
+                <p class="text-xs text-gf-black/70 mt-1">Apresente o código abaixo no nosso WhatsApp para concluir o pagamento e envio:</p>
+            </div>
+            <div class="bg-gf-offwhite border border-gf-nude rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                <span id="confirmOrderCode" class="font-bold text-base tracking-widest text-gf-mauve">GF-2026-XXXX</span>
+                <button id="copyOrderCodeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gf-blush text-gf-black text-xs font-semibold hover:bg-gf-mauve hover:text-white transition">
+                    Copiar
+                </button>
+            </div>
+            <div class="space-y-2 pt-1">
+                <a
+                    id="whatsappRedirectLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full min-h-[46px] rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-md transition"
+                >
+                    Abrir WhatsApp Agora
+                </a>
+                <button id="closeOrderConfirmBtn" type="button" class="w-full min-h-[42px] rounded-full bg-gf-offwhite border border-gf-nude text-xs font-semibold text-gf-black hover:bg-gf-nude/50 transition">
+                    Voltar para a Loja
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAINEL ADMINISTRATIVO (ACESSO RESTRITO)                               -->
+    <!-- ===================================================================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/55 backdrop-blur-xs p-0 sm:p-4">
+        <div class="bg-gf-offwhite w-full sm:max-w-3xl max-h-[94vh] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-fade-in">
+            <!-- Cabeçalho Admin -->
+            <div class="flex items-center justify-between px-5 py-3.5 bg-white border-b border-gf-nude">
+                <div>
+                    <h3 class="font-bold text-base text-gf-black">Painel Admin • GymFit</h3>
+                    <span id="adminModeLabel" class="text-[11px] font-medium text-gf-mauve">Conectando...</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="adminLogoutBtn" type="button" class="hidden min-h-[36px] px-3 rounded-full bg-gf-offwhite border border-gf-nude text-xs font-semibold text-gf-black hover:bg-red-50 hover:text-red-600 transition">
+                        Sair
+                    </button>
+                    <button id="closeAdminBtn" type="button" aria-label="Fechar painel admin" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-gf-blush/50 text-gf-black transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Aviso Modo Demonstração -->
+            <div id="demoBanner" class="hidden bg-gf-blush/70 border-b border-gf-nude px-4 py-2 text-[11px] text-gf-black text-center">
+                <strong>Modo Demonstração Local:</strong> dados salvos no navegador. Preencha <code>firebaseConfig</code> para sincronizar online.
+            </div>
+
+            <!-- Corpo Rolável Admin -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-5">
+                <!-- Tela de Login Admin -->
+                <div id="adminLoginView" class="max-w-xs mx-auto py-8 space-y-4">
+                    <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2.5 rounded-full bg-gf-blush flex items-center justify-center text-gf-mauve">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-base text-gf-black">Acesso Restrito</h4>
+                        <p class="text-xs text-gf-black/60 mt-0.5">Entre com seu ID e senha de administradora</p>
+                    </div>
+
+                    <form id="adminLoginForm" class="space-y-3">
+                        <input
+                            id="adminIdInput"
+                            type="text"
+                            required
+                            placeholder="ID ou E-mail (padrão: admin)"
+                            class="w-full min-h-[44px] px-4 rounded-xl bg-white border border-gf-nude text-xs focus:outline-none focus:border-gf-mauve"
+                        >
+                        <input
+                            id="adminPassInput"
+                            type="password"
+                            required
+                            placeholder="Senha (padrão: gymfit2026)"
+                            class="w-full min-h-[44px] px-4 rounded-xl bg-white border border-gf-nude text-xs focus:outline-none focus:border-gf-mauve"
+                        >
+                        <p id="adminLoginError" class="hidden text-xs text-red-600 text-center font-medium"></p>
+                        <button type="submit" class="w-full min-h-[46px] rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white text-xs font-semibold shadow-md transition">
+                            Entrar no Painel
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Dashboard Admin Logado -->
+                <div id="adminDashboardView" class="hidden space-y-5">
+                    <!-- Navegação por Abas -->
+                    <div class="flex items-center gap-1 border-b border-gf-nude overflow-x-auto no-scrollbar">
+                        <button type="button" data-admin-tab="orders" class="admin-tab-btn relative flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold border-b-2 border-gf-mauve text-gf-mauve whitespace-nowrap">
+                            <span>Pedidos</span>
+                            <span id="newOrdersBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-gf-mauve text-white text-[10px] font-bold flex items-center justify-center animate-soft-pulse">0</span>
+                        </button>
+                        <button type="button" data-admin-tab="products" class="admin-tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gf-black/60 hover:text-gf-black whitespace-nowrap">
+                            Peças
+                        </button>
+                        <button type="button" data-admin-tab="coupons" class="admin-tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gf-black/60 hover:text-gf-black whitespace-nowrap">
+                            Cupons
+                        </button>
+                        <button type="button" data-admin-tab="settings" class="admin-tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gf-black/60 hover:text-gf-black whitespace-nowrap">
+                            Categorias & Cores
+                        </button>
+                    </div>
+
+                    <!-- ABA 1: PEDIDOS -->
+                    <div id="adminTabOrders" class="space-y-3.5">
+                        <div class="flex gap-2">
+                            <input
+                                id="orderSearchInput"
+                                type="search"
+                                placeholder="Rastrear por código (ex: GF-2026-...)"
+                                class="flex-1 min-h-[42px] px-3.5 rounded-xl bg-white border border-gf-nude text-xs uppercase placeholder:normal-case focus:outline-none focus:border-gf-mauve"
+                            >
+                            <button id="clearOrderSearchBtn" type="button" class="min-h-[42px] px-3.5 rounded-xl bg-white border border-gf-nude text-xs font-semibold text-gf-black/70 hover:bg-gf-blush/40">
+                                Limpar
+                            </button>
+                        </div>
+                        <div id="orderStatusFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+                        <div id="adminOrdersList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- ABA 2: PEÇAS (CRUD + ESTOQUE + UPLOAD) -->
+                    <div id="adminTabProducts" class="hidden space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input
+                                id="adminProductSearchInput"
+                                type="search"
+                                placeholder="Filtrar peças cadastradas..."
+                                class="flex-1 min-w-[160px] min-h-[42px] px-3.5 rounded-xl bg-white border border-gf-nude text-xs focus:outline-none focus:border-gf-mauve"
+                            >
+                            <button id="showProductFormBtn" type="button" class="min-h-[42px] px-4 rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white text-xs font-semibold shadow-sm transition">
+                                + Nova Peça
+                            </button>
+                        </div>
+
+                        <!-- Formulário de Cadastro / Edição de Peça -->
+                        <form id="productForm" class="hidden bg-white p-4 rounded-2xl border border-gf-nude space-y-3.5 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-gf-nude/60 pb-2">
+                                <h4 id="productFormTitle" class="font-bold text-sm text-gf-black">Cadastrar Nova Peça</h4>
+                                <button id="cancelProductFormBtn" type="button" class="text-xs font-semibold text-gf-black/60 hover:text-red-600">Cancelar</button>
+                            </div>
+                            <input id="editProductId" type="hidden">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="space-y-1">
+                                    <label for="prodName" class="text-[11px] font-semibold text-gf-black/75">Nome da peça</label>
+                                    <input id="prodName" type="text" required placeholder="Ex: Conjunto Aura Blush" class="w-full min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="prodPrice" class="text-[11px] font-semibold text-gf-black/75">Preço (R$)</label>
+                                    <input id="prodPrice" type="number" step="0.01" min="0" required placeholder="199.90" class="w-full min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="prodCategory" class="text-[11px] font-semibold text-gf-black/75">Tipo de peça</label>
+                                    <select id="prodCategory" class="w-full min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs"></select>
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="prodStock" class="text-[11px] font-semibold text-gf-black/75">Estoque (0 = Esgotado | 1-3 = Últimas)</label>
+                                    <input id="prodStock" type="number" min="0" step="1" required value="10" class="w-full min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label for="prodDesc" class="text-[11px] font-semibold text-gf-black/75">Descrição do tecido e caimento</label>
+                                <textarea id="prodDesc" rows="2" placeholder="Detalhes do tecido, sustentação, proteção UV..." class="w-full p-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs"></textarea>
+                            </div>
+
+                            <!-- Tamanhos -->
+                            <div class="space-y-1.5">
+                                <span class="block text-[11px] font-semibold text-gf-black/75">Tamanhos disponíveis</span>
+                                <div id="prodSizesContainer" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <!-- Cores -->
+                            <div class="space-y-2">
+                                <span class="block text-[11px] font-semibold text-gf-black/75">Cores disponíveis</span>
+                                <div id="quickColorPresets" class="flex flex-wrap items-center gap-1.5"></div>
+                                <div class="flex items-center gap-2">
+                                    <input id="newColorHex" type="color" value="#A47C80" class="w-10 h-10 rounded-xl border border-gf-nude cursor-pointer bg-white p-0.5">
+                                    <input id="newColorName" type="text" placeholder="Nome da cor (ex: Terracota)" class="flex-1 min-h-[40px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                    <button id="addColorBtn" type="button" class="min-h-[40px] px-3.5 rounded-xl bg-gf-blush text-gf-black text-xs font-semibold hover:bg-gf-mauve hover:text-white transition">
+                                        Adicionar
+                                    </button>
+                                </div>
+                                <div id="prodColorsList" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+
+                            <!-- Fotos (Upload Comprimido / Cloudinary + Link Externo) -->
+                            <div class="space-y-2.5 bg-gf-offwhite/80 p-3 rounded-2xl border border-gf-nude">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <span id="uploadEngineBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gf-black">🗜️ Upload: Compressão Local</span>
+                                        <span id="uploadEngineHint" class="block text-[10px] text-gf-black/60"></span>
+                                    </div>
+                                    <span id="imagesCountBadge" class="px-2.5 py-0.5 rounded-full bg-white border border-gf-nude text-[11px] font-semibold text-gf-mauve">0 / 4</span>
+                                </div>
+
+                                <label class="flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-white border border-dashed border-gf-mauve text-xs font-semibold text-gf-mauve hover:bg-gf-blush/30 cursor-pointer transition">
+                                    <span>Selecionar fotos da galeria</span>
+                                    <input id="prodImagesInput" type="file" accept="image/*" multiple class="hidden">
+                                </label>
+
+                                <!-- Barra de Progresso -->
+                                <div id="compressionProgress" class="hidden space-y-1">
+                                    <div class="flex justify-between text-[10px] font-medium text-gf-black/70">
+                                        <span id="compressionStatusText">Processando...</span>
+                                        <span id="compressionPercent">0%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-gf-nude overflow-hidden">
+                                        <div id="compressionBar" class="h-full bg-gf-mauve transition-all duration-200" style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Opção secundária: link externo -->
+                                <div class="flex gap-2">
+                                    <input id="externalImageUrlInput" type="url" placeholder="Ou cole link externo (ImgBB, GitHub, Drive...)" class="flex-1 min-h-[38px] px-3 rounded-xl bg-white border border-gf-nude text-[11px]">
+                                    <button id="addExternalImageBtn" type="button" class="min-h-[38px] px-3 rounded-xl bg-white border border-gf-nude text-[11px] font-semibold text-gf-black hover:bg-gf-blush/40">
+                                        + Link
+                                    </button>
+                                </div>
+
+                                <!-- Preview das Fotos -->
+                                <div id="prodImagesPreview" class="flex flex-wrap gap-2.5 pt-1"></div>
+                            </div>
+
+                            <button type="submit" class="w-full min-h-[46px] rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white text-xs font-semibold shadow-md transition">
+                                Salvar Peça
+                            </button>
+                        </form>
+
+                        <div id="adminProductsList" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- ABA 3: CUPONS -->
+                    <div id="adminTabCoupons" class="hidden space-y-4">
+                        <form id="couponForm" class="bg-white p-4 rounded-2xl border border-gf-nude space-y-3 shadow-xs">
+                            <h4 class="font-bold text-xs uppercase tracking-wider text-gf-black/75">Criar Novo Cupom</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <input id="newCouponCode" type="text" required placeholder="Código (ex: BEMVINDA10)" class="min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs uppercase placeholder:normal-case">
+                                <select id="newCouponType" class="min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                    <option value="percent">Percentual (%)</option>
+                                    <option value="fixed">Valor Fixo (R$)</option>
+                                </select>
+                                <input id="newCouponValue" type="number" step="0.01" min="0.01" required placeholder="Valor (ex: 10)" class="min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto min-h-[42px] px-6 rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-white text-xs font-semibold transition">
+                                Salvar Cupom
+                            </button>
+                        </form>
+
+                        <div id="adminCouponsList" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- ABA 4: CATEGORIAS & CORES RÁPIDAS -->
+                    <div id="adminTabSettings" class="hidden space-y-4">
+                        <!-- Tipos de Peça -->
+                        <div class="bg-white p-4 rounded-2xl border border-gf-nude space-y-3 shadow-xs">
+                            <div>
+                                <h4 class="font-bold text-sm text-gf-black">Tipos de Peças (Filtros da Loja)</h4>
+                                <p class="text-[11px] text-gf-black/60">Adicione ou remova categorias. Elas aparecem automaticamente nos filtros da vitrine.</p>
+                            </div>
+                            <form id="categoryForm" class="flex gap-2">
+                                <input id="newCategoryName" type="text" required placeholder="Ex: Jaqueta, Regata, Body..." class="flex-1 min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                <button type="submit" class="min-h-[42px] px-4 rounded-xl bg-gf-mauve hover:bg-gf-mauveDark text-white text-xs font-semibold transition">
+                                    Adicionar
+                                </button>
+                            </form>
+                            <div id="adminCategoriesList" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <!-- Cores Rápidas -->
+                        <div class="bg-white p-4 rounded-2xl border border-gf-nude space-y-3 shadow-xs">
+                            <div>
+                                <h4 class="font-bold text-sm text-gf-black">Paleta de Cores Rápidas</h4>
+                                <p class="text-[11px] text-gf-black/60">Atalhos de cores disponíveis ao cadastrar novas peças.</p>
+                            </div>
+                            <form id="quickColorForm" class="flex items-center gap-2">
+                                <input id="newQuickColorHex" type="color" value="#A47C80" class="w-10 h-10 rounded-xl border border-gf-nude cursor-pointer bg-white p-0.5">
+                                <input id="newQuickColorName" type="text" required placeholder="Ex: Lavanda, Terracota..." class="flex-1 min-h-[42px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs">
+                                <button type="submit" class="min-h-[42px] px-4 rounded-xl bg-gf-mauve hover:bg-gf-mauveDark text-white text-xs font-semibold transition">
+                                    Criar Cor
+                                </button>
+                            </form>
+                            <div id="adminQuickColorsList" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOASTS DE NOTIFICAÇÃO E DIÁLOGO DE CONFIRMAÇÃO CUSTOMIZADO            -->
+    <!-- ===================================================================== -->
+    <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+    <div id="confirmDialog" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/55 backdrop-blur-xs p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 text-center shadow-2xl space-y-4 animate-fade-in">
+            <p id="confirmDialogText" class="text-sm font-medium text-gf-black"></p>
+            <div class="flex gap-2.5">
+                <button id="confirmCancelBtn" type="button" class="flex-1 min-h-[42px] rounded-full bg-gf-offwhite border border-gf-nude text-xs font-semibold text-gf-black hover:bg-gf-nude/50 transition">
+                    Cancelar
+                </button>
+                <button id="confirmOkBtn" type="button" class="flex-1 min-h-[42px] rounded-full bg-gf-mauve hover:bg-gf-mauveDark text-xs font-semibold text-white transition">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT PRINCIPAL (ES6 MODULE + FIREBASE SDK v10 - SEM STORAGE)        -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        /* ===================================================================
+           1. CONFIGURAÇÃO FÁCIL (PREENCHA AQUI QUANDO PUBLICAR)
+           =================================================================== */
+        const APP_CONFIG = {
+            // Número do WhatsApp com DDI + DDD (apenas números). Ex: "5585999999999"
+            WHATSAPP_NUMBER: "5585994443358",
+
+            // Acesso ao Painel Admin:
+            // Se useFirebaseAuth = true, faz login com E-mail e Senha do Firebase Authentication.
+            // Se useFirebaseAuth = false, usa o ID e Senha locais abaixo.
+            ADMIN_AUTH: {
+                useFirebaseAuth: true,
+                localUser: "admin",
+                localPass: "gymfit2026"
+            },
+
+            // Integração opcional com Cloudinary (CDN gratuita de imagens)
+            // Enquanto enabled = false, usa Compressão Local (Base64) automaticamente.
+            cloudinary: {
+                enabled: false,             // Mude para true após preencher cloudName e uploadPreset
+                cloudName: "",              // Ex: "dxyz12345" (Dashboard do Cloudinary)
+                uploadPreset: "",           // Ex: "gymfit_unsigned" (Upload Preset modo Unsigned)
+                folder: "gymfit-produtos"   // Pasta onde as fotos serão organizadas no Cloudinary
+            },
+
+            // Limites e qualidade da compressão automática no navegador
+            IMAGE_COMPRESSION: {
+                localMaxDimension: 800,
+                localQuality: 0.72,
+                cloudinaryMaxDimension: 1000,
+                cloudinaryQuality: 0.80,
+                maxImagesPerProduct: 4
+            },
+
+            // Credenciais do Firebase (Deixe vazio para rodar em Modo Demonstração Local)
+            firebaseConfig = {
+				apiKey: "AIzaSyC_PWSO-fKHXhFFBHPO3fglaVrk0rOGOiM",
+				authDomain: "gymfit-ingritnice.firebaseapp.com",
+				projectId: "gymfit-ingritnice",
+				storageBucket: "gymfit-ingritnice.firebasestorage.app",
+				messagingSenderId: "954757682816",
+				appId: "1:954757682816:web:950abf08887618029d3865",
+				measurementId: "G-4KTJ8WEMG9"
+            }
+        };
+
+        /* ===================================================================
+           2. DADOS INICIAIS DE DEMONSTRAÇÃO (6 PEÇAS + 1 CUPOM GYMFIT10)
+           =================================================================== */
+        const DEFAULT_CATEGORIES = ["Conjunto", "Legging", "Top", "Short", "Macaquinho", "Acessório"];
+        const ALL_SIZES = ["PP", "P", "M", "G", "GG"];
+        const ORDER_STATUSES = ["Todos", "Novo", "Em atendimento", "Pago", "Entregue"];
+        const DEFAULT_QUICK_COLORS = [
+            { name: "Blush", hex: "#F6D7D9" },
+            { name: "Nude", hex: "#EAD9D3" },
+            { name: "Malva", hex: "#A47C80" },
+            { name: "Preto", hex: "#1E1E1E" },
+            { name: "Off-White", hex: "#FAF7F5" },
+            { name: "Cacau", hex: "#5C4033" },
+            { name: "Oliva", hex: "#556B2F" }
+        ];
+
+        const SVG_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+                <rect width="400" height="500" fill="#EAD9D3"/>
+                <circle cx="200" cy="220" r="56" fill="#F6D7D9" stroke="#A47C80" stroke-width="2"/>
+                <text x="200" y="232" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="34" font-weight="700" fill="#1E1E1E">GF</text>
+                <text x="200" y="315" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" letter-spacing="3" fill="#A47C80">GYMFIT</text>
+            </svg>`
+        );
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "prod_1",
+                name: "Conjunto Aura Blush",
+                price: 229.90,
+                category: "Conjunto",
+                description: "Conjunto em poliamida premium de toque macio, zero transparência e sustentação média. Ideal para musculação, pilates e funcional.",
+                sizes: ["PP", "P", "M", "G"],
+                colors: [
+                    { name: "Blush", hex: "#F6D7D9" },
+                    { name: "Malva", hex: "#A47C80" },
+                    { name: "Preto", hex: "#1E1E1E" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=700&q=80",
+                    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80"
+                ],
+                stock: 12,
+                inStock: true
+            },
+            {
+                id: "prod_2",
+                name: "Legging Sculpt Malva",
+                price: 149.90,
+                category: "Legging",
+                description: "Cós anatômico de cintura alta que modela sem apertar. Tecido respirável com proteção UV50+ e compressão equilibrada.",
+                sizes: ["P", "M", "G", "GG"],
+                colors: [
+                    { name: "Malva", hex: "#A47C80" },
+                    { name: "Preto", hex: "#1E1E1E" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=700&q=80"
+                ],
+                stock: 3,
+                inStock: true
+            },
+            {
+                id: "prod_3",
+                name: "Top Harmonia Nude",
+                price: 98.90,
+                category: "Top",
+                description: "Design minimalista com alças confortáveis e bojo removível. Liberdade total para os ombros com acabamento refinado.",
+                sizes: ["PP", "P", "M", "G"],
+                colors: [
+                    { name: "Nude", hex: "#EAD9D3" },
+                    { name: "Blush", hex: "#F6D7D9" },
+                    { name: "Off-White", hex: "#FAF7F5" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=80"
+                ],
+                stock: 8,
+                inStock: true
+            },
+            {
+                id: "prod_4",
+                name: "Short Corrida Zen",
+                price: 119.90,
+                category: "Short",
+                description: "Short duplo leve com bolso interno discreto para celular ou chave. Secagem ultrarrápida para treinos intensos.",
+                sizes: ["P", "M", "G"],
+                colors: [
+                    { name: "Preto", hex: "#1E1E1E" },
+                    { name: "Malva", hex: "#A47C80" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=700&q=80"
+                ],
+                stock: 2,
+                inStock: true
+            },
+            {
+                id: "prod_5",
+                name: "Macaquinho Movimento Essencial",
+                price: 239.90,
+                category: "Macaquinho",
+                description: "Peça única versátil com decote delicado nas costas e recorte que valoriza a silhueta. Do treino ao pós-treino com elegância.",
+                sizes: ["PP", "P", "M"],
+                colors: [
+                    { name: "Malva", hex: "#A47C80" },
+                    { name: "Preto", hex: "#1E1E1E" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=80"
+                ],
+                stock: 0,
+                inStock: false
+            },
+            {
+                id: "prod_6",
+                name: "Garrafa Térmica GymFit",
+                price: 89.90,
+                category: "Acessório",
+                description: "Aço inox com parede dupla que mantém sua água gelada por até 24h. Acabamento fosco exclusivo na paleta GymFit (650ml).",
+                sizes: ["M"],
+                colors: [
+                    { name: "Blush", hex: "#F6D7D9" },
+                    { name: "Off-White", hex: "#FAF7F5" }
+                ],
+                images: [
+                    "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80"
+                ],
+                stock: 15,
+                inStock: true
+            }
+        ];
+
+        const DEFAULT_COUPONS = [
+            { id: "coup_1", code: "GYMFIT10", type: "percent", value: 10, active: true }
+        ];
+
+        /* ===================================================================
+           3. ESTADO DA APLICAÇÃO E CONEXÃO FIREBASE / DEMO LOCAL
+           =================================================================== */
+        const isFirebaseConfigured = Boolean(
+            APP_CONFIG.firebaseConfig.apiKey &&
+            APP_CONFIG.firebaseConfig.databaseURL &&
+            APP_CONFIG.firebaseConfig.apiKey.trim() !== ""
+        );
+
+        let db = null, auth = null;
+        if (isFirebaseConfigured) {
+            try {
+                const app = initializeApp(APP_CONFIG.firebaseConfig);
+                db = getDatabase(app);
+                auth = getAuth(app);
+            } catch (err) {
+                console.error("Erro ao iniciar Firebase, ativando modo local:", err);
+            }
+        }
+
+        const state = {
+            products: [],
+            coupons: [],
+            orders: [],
+            categories: [...DEFAULT_CATEGORIES],
+            quickColors: JSON.parse(JSON.stringify(DEFAULT_QUICK_COLORS)),
+            cart: JSON.parse(localStorage.getItem("gymfit_cart") || "[]"),
+            appliedCoupon: null,
+            filters: {
+                search: "",
+                category: "Todos",
+                size: null,
+                color: null
+            },
+            orderStatusFilter: "Todos",
+            selectedProduct: null,
+            selectedColor: null,
+            selectedSize: null,
+            adminLoggedIn: false,
+            adminEditColors: [],
+            adminEditImages: [],
+            lastNewOrdersCount: 0
+        };
+
+        /* ===================================================================
+           4. UTILITÁRIOS (FORMATAÇÃO, SANITIZAÇÃO, COMPRESSÃO E CONVERSOR DRIVE)
+           =================================================================== */
+        const formatBRL = (val) => Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+        // Normaliza o estoque numérico (retrocompatível com peças antigas que só tinham inStock)
+        function getProductStock(product) {
+            if (!product) return 0;
+            if (typeof product.stock === "number" && !Number.isNaN(product.stock)) {
+                return Math.max(0, Math.floor(product.stock));
+            }
+            return product.inStock ? 10 : 0;
+        }
+
+        // Retorna status e estilos de acordo com a regra: 0 = Esgotado, 1..3 = Últimas peças, 4+ = Disponível
+        function getStockInfo(product) {
+            const qty = getProductStock(product);
+            if (qty <= 0) {
+                return {
+                    qty: 0,
+                    status: "out",
+                    label: "Esgotado",
+                    badgeClass: "bg-red-100 text-red-700"
+                };
+            }
+            if (qty <= 3) {
+                return {
+                    qty,
+                    status: "low",
+                    label: qty === 1 ? "Última peça (1)" : `Últimas peças (${qty})`,
+                    badgeClass: "bg-amber-100 text-amber-800"
+                };
+            }
+            return {
+                qty,
+                status: "available",
+                label: `Disponível (${qty})`,
+                badgeClass: "bg-emerald-100 text-emerald-800"
+            };
+        }
+
+        const escapeHTML = (str) => String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+
+        function estimateBase64KB(dataUrl) {
+            if (!dataUrl || !dataUrl.startsWith("data:")) return null;
+            const base64 = dataUrl.split(",")[1] || "";
+            return Math.max(1, Math.round((base64.length * 3) / 4 / 1024));
+        }
+
+        function normalizeExternalImageUrl(url) {
+            const trimmed = (url || "").trim();
+            // Converte links de compartilhamento do Google Drive automaticamente
+            const driveMatch = trimmed.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+            }
+            return trimmed;
+        }
+
+        function isCloudinaryActive() {
+            const c = APP_CONFIG.cloudinary;
+            return Boolean(c && c.enabled && c.cloudName.trim() && c.uploadPreset.trim());
+        }
+
+        function updateUploadEngineBadge() {
+            const badge = document.getElementById("uploadEngineBadge");
+            const hint = document.getElementById("uploadEngineHint");
+            if (!badge || !hint) return;
+            if (isCloudinaryActive()) {
+                badge.textContent = "☁️ Upload: Cloudinary CDN (Ativo)";
+                badge.className = "inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700";
+                hint.textContent = `Pasta: ${APP_CONFIG.cloudinary.folder || "raiz"} • Otimização automática 4G`;
+            } else {
+                badge.textContent = "🗜️ Upload: Compressão Local (Base64)";
+                badge.className = "inline-flex items-center gap-1.5 text-[11px] font-bold text-gf-black";
+                hint.textContent = "Para ativar Cloudinary depois, preencha APP_CONFIG.cloudinary";
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            const bg = type === "error" ? "bg-red-600" : type === "success" ? "bg-emerald-700" : "bg-gf-black";
+            el.className = `${bg} text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl text-center animate-fade-in`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3200);
+        }
+
+        function customConfirm(message) {
+            return new Promise((resolve) => {
+                const dialog = document.getElementById("confirmDialog");
+                document.getElementById("confirmDialogText").textContent = message;
+                dialog.classList.remove("hidden");
+
+                const okBtn = document.getElementById("confirmOkBtn");
+                const cancelBtn = document.getElementById("confirmCancelBtn");
+
+                const cleanup = (result) => {
+                    dialog.classList.add("hidden");
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(result);
+                };
+
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+            });
+        }
+
+        // Compressão de imagem no navegador via Canvas (retorna Blob + DataURL Base64)
+        function compressImageFile(file, forCloudinary = false) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxDim = forCloudinary
+                            ? (APP_CONFIG.IMAGE_COMPRESSION.cloudinaryMaxDimension || 1000)
+                            : (APP_CONFIG.IMAGE_COMPRESSION.localMaxDimension || 800);
+                        const quality = forCloudinary
+                            ? (APP_CONFIG.IMAGE_COMPRESSION.cloudinaryQuality || 0.80)
+                            : (APP_CONFIG.IMAGE_COMPRESSION.localQuality || 0.72);
+
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                        canvas.toBlob((blob) => {
+                            resolve({ blob, dataUrl });
+                        }, "image/jpeg", quality);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Upload para Cloudinary (Unsigned Preset) + transformação automática de performance
+        async function uploadToCloudinary(blob, originalName = "foto.jpg") {
+            const { cloudName, uploadPreset, folder } = APP_CONFIG.cloudinary;
+            const formData = new FormData();
+            formData.append("file", blob, originalName.replace(/\.[^.]+$/, ".jpg"));
+            formData.append("upload_preset", uploadPreset.trim());
+            if (folder && folder.trim()) {
+                formData.append("folder", folder.trim());
+            }
+
+            const endpoint = `https://api.cloudinary.com/v1_1/${cloudName.trim()}/image/upload`;
+            const response = await fetch(endpoint, { method: "POST", body: formData });
+            if (!response.ok) {
+                throw new Error(`Cloudinary HTTP ${response.status}`);
+            }
+            const data = await response.json();
+            if (!data.secure_url) {
+                throw new Error("URL segura não retornada pelo Cloudinary");
+            }
+            // Aplica otimização automática de formato, qualidade e largura para 4G
+            return data.secure_url.replace("/upload/", "/upload/f_auto,q_auto,w_900/");
+        }
+
+        /* ===================================================================
+           5. CAMADA DE DADOS (FIREBASE REALTIME DATABASE + DEMO LOCAL)
+           =================================================================== */
+        function persistLocalDemo() {
+            localStorage.setItem("gymfit_demo_products", JSON.stringify(state.products));
+            localStorage.setItem("gymfit_demo_coupons", JSON.stringify(state.coupons));
+            localStorage.setItem("gymfit_demo_orders", JSON.stringify(state.orders));
+            localStorage.setItem("gymfit_demo_categories", JSON.stringify(state.categories));
+            localStorage.setItem("gymfit_demo_quick_colors", JSON.stringify(state.quickColors));
+        }
+
+        function refreshAllViews() {
+            if (state.filters.category !== "Todos" && !state.categories.includes(state.filters.category)) {
+                state.filters.category = "Todos";
+            }
+            renderFilters();
+            renderProductsGrid();
+            renderCart();
+            updateOrdersBadgeAndList();
+            if (state.adminLoggedIn) {
+                renderAdminProducts();
+                renderAdminCoupons();
+                renderAdminSettings();
+                renderQuickColorPresets();
+                populateProductCategorySelect();
+            }
+        }
+
+        function initDataSync() {
+            const modeLabel = document.getElementById("adminModeLabel");
+            const demoBanner = document.getElementById("demoBanner");
+
+            if (db) {
+                modeLabel.textContent = "Firebase Realtime Database";
+                demoBanner.classList.add("hidden");
+
+                onValue(ref(db, "products"), (snap) => {
+                    const val = snap.val();
+                    state.products = val ? Object.values(val) : [];
+                    renderFilters();
+                    renderProductsGrid();
+                    if (state.adminLoggedIn) renderAdminProducts();
+                });
+
+                onValue(ref(db, "coupons"), (snap) => {
+                    const val = snap.val();
+                    state.coupons = val ? Object.values(val) : [];
+                    if (state.adminLoggedIn) renderAdminCoupons();
+                });
+
+                onValue(ref(db, "orders"), (snap) => {
+                    const val = snap.val();
+                    state.orders = val
+                        ? Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+                        : [];
+                    updateOrdersBadgeAndList();
+                });
+
+                onValue(ref(db, "settings/categories"), (snap) => {
+                    const val = snap.val();
+                    state.categories = (Array.isArray(val) && val.length) ? val : [...DEFAULT_CATEGORIES];
+                    if (state.filters.category !== "Todos" && !state.categories.includes(state.filters.category)) {
+                        state.filters.category = "Todos";
+                    }
+                    renderFilters();
+                    renderProductsGrid();
+                    if (state.adminLoggedIn) {
+                        renderAdminSettings();
+                        populateProductCategorySelect();
+                    }
+                });
+
+                onValue(ref(db, "settings/quickColors"), (snap) => {
+                    const val = snap.val();
+                    state.quickColors = (Array.isArray(val) && val.length) ? val : JSON.parse(JSON.stringify(DEFAULT_QUICK_COLORS));
+                    if (state.adminLoggedIn) {
+                        renderAdminSettings();
+                        renderQuickColorPresets();
+                    }
+                });
+
+                renderCart();
+            } else {
+                modeLabel.textContent = "Modo Demonstração Local";
+                demoBanner.classList.remove("hidden");
+
+                const savedProducts = localStorage.getItem("gymfit_demo_products");
+                const savedCoupons = localStorage.getItem("gymfit_demo_coupons");
+                const savedOrders = localStorage.getItem("gymfit_demo_orders");
+                const savedCategories = localStorage.getItem("gymfit_demo_categories");
+                const savedQuickColors = localStorage.getItem("gymfit_demo_quick_colors");
+
+                state.products = savedProducts ? JSON.parse(savedProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                state.coupons = savedCoupons ? JSON.parse(savedCoupons) : JSON.parse(JSON.stringify(DEFAULT_COUPONS));
+                state.orders = savedOrders ? JSON.parse(savedOrders) : [];
+                state.categories = savedCategories ? JSON.parse(savedCategories) : [...DEFAULT_CATEGORIES];
+                state.quickColors = savedQuickColors ? JSON.parse(savedQuickColors) : JSON.parse(JSON.stringify(DEFAULT_QUICK_COLORS));
+
+                persistLocalDemo();
+                refreshAllViews();
+            }
+        }
+
+        async function saveProductData(product) {
+            if (db) {
+                await set(ref(db, `products/${product.id}`), product);
+            } else {
+                const idx = state.products.findIndex(p => p.id === product.id);
+                if (idx >= 0) state.products[idx] = product;
+                else state.products.unshift(product);
+                persistLocalDemo();
+                refreshAllViews();
+            }
+        }
+
+        async function deleteProductData(productId) {
+            if (db) {
+                await remove(ref(db, `products/${productId}`));
+            } else {
+                state.products = state.products.filter(p => p.id !== productId);
+                persistLocalDemo();
+                refreshAllViews();
+            }
+        }
+
+        async function saveCouponData(coupon) {
+            if (db) {
+                await set(ref(db, `coupons/${coupon.id}`), coupon);
+            } else {
+                const idx = state.coupons.findIndex(c => c.id === coupon.id);
+                if (idx >= 0) state.coupons[idx] = coupon;
+                else state.coupons.unshift(coupon);
+                persistLocalDemo();
+                if (state.adminLoggedIn) renderAdminCoupons();
+            }
+        }
+
+        async function deleteCouponData(couponId) {
+            if (db) {
+                await remove(ref(db, `coupons/${couponId}`));
+            } else {
+                state.coupons = state.coupons.filter(c => c.id !== couponId);
+                persistLocalDemo();
+                if (state.adminLoggedIn) renderAdminCoupons();
+            }
+        }
+
+        async function saveOrderData(order) {
+            if (db) {
+                await set(ref(db, `orders/${order.code}`), order);
+            } else {
+                state.orders.unshift(order);
+                persistLocalDemo();
+                updateOrdersBadgeAndList();
+            }
+        }
+
+        async function updateOrderStatusData(code, status) {
+            if (db) {
+                await update(ref(db, `orders/${code}`), { status });
+            } else {
+                const ord = state.orders.find(o => o.code === code);
+                if (ord) {
+                    ord.status = status;
+                    persistLocalDemo();
+                    updateOrdersBadgeAndList();
+                }
+            }
+        }
+
+        async function deleteOrderData(code) {
+            if (db) {
+                await remove(ref(db, `orders/${code}`));
+            } else {
+                state.orders = state.orders.filter(o => o.code !== code);
+                persistLocalDemo();
+                updateOrdersBadgeAndList();
+            }
+        }
+
+        async function saveCategoriesData(categoriesList) {
+            if (db) {
+                await set(ref(db, "settings/categories"), categoriesList);
+            } else {
+                state.categories = categoriesList;
+                persistLocalDemo();
+                refreshAllViews();
+            }
+        }
+
+        async function saveQuickColorsData(colorsList) {
+            if (db) {
+                await set(ref(db, "settings/quickColors"), colorsList);
+            } else {
+                state.quickColors = colorsList;
+                persistLocalDemo();
+                refreshAllViews();
+            }
+        }
+
+        /* ===================================================================
+           6. VITRINE E FILTROS COMBINÁVEIS
+           =================================================================== */
+        function hasActiveFilters() {
+            return Boolean(
+                state.filters.search.trim() ||
+                state.filters.category !== "Todos" ||
+                state.filters.size ||
+                state.filters.color
+            );
+        }
+
+        function clearAllFilters() {
+            state.filters = { search: "", category: "Todos", size: null, color: null };
+            document.getElementById("searchInput").value = "";
+            renderFilters();
+            renderProductsGrid();
+        }
+
+        function renderFilters() {
+            // Categorias dinâmicas (Todos + categorias configuradas no Admin)
+            const catEl = document.getElementById("categoryFilters");
+            const filterCategories = ["Todos", ...state.categories];
+            catEl.innerHTML = filterCategories.map(cat => {
+                const active = state.filters.category === cat;
+                return `<button type="button" data-cat="${escapeHTML(cat)}" class="min-h-[40px] px-4 rounded-full text-xs font-semibold whitespace-nowrap transition active:scale-95 ${
+                    active
+                        ? "bg-gf-mauve text-white shadow-sm"
+                        : "bg-white text-gf-black/80 border border-gf-nude hover:bg-gf-blush/40"
+                }">${escapeHTML(cat)}</button>`;
+            }).join("");
+
+            catEl.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    state.filters.category = btn.dataset.cat;
+                    renderFilters();
+                    renderProductsGrid();
+                };
+            });
+
+            // Tamanhos
+            const sizeEl = document.getElementById("sizeFilters");
+            sizeEl.innerHTML = `<span class="text-[11px] font-medium text-gf-black/55 mr-1">Tam:</span>` + ALL_SIZES.map(sz => {
+                const active = state.filters.size === sz;
+                return `<button type="button" data-size="${sz}" class="min-w-[38px] min-h-[34px] px-2.5 rounded-xl text-xs font-semibold transition active:scale-95 ${
+                    active
+                        ? "bg-gf-mauve text-white shadow-xs"
+                        : "bg-gf-offwhite text-gf-black border border-gf-nude hover:bg-gf-blush/40"
+                }">${sz}</button>`;
+            }).join("");
+
+            sizeEl.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    state.filters.size = state.filters.size === btn.dataset.size ? null : btn.dataset.size;
+                    renderFilters();
+                    renderProductsGrid();
+                };
+            });
+
+            // Cores disponíveis no catálogo
+            const colorMap = new Map();
+            state.products.forEach(p => {
+                (p.colors || []).forEach(c => {
+                    if (c && c.name && !colorMap.has(c.name)) colorMap.set(c.name, c.hex || "#A47C80");
+                });
+            });
+
+            const colorEl = document.getElementById("colorFilters");
+            const colorEntries = Array.from(colorMap.entries());
+            colorEl.innerHTML = `<span class="text-[11px] font-medium text-gf-black/55 shrink-0">Cor:</span>` + colorEntries.map(([name, hex]) => {
+                const active = state.filters.color === name;
+                return `<button type="button" data-color="${escapeHTML(name)}" class="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 rounded-full text-xs font-medium whitespace-nowrap transition shrink-0 ${
+                    active
+                        ? "bg-gf-blush border-2 border-gf-mauve text-gf-black font-semibold"
+                        : "bg-gf-offwhite border border-gf-nude text-gf-black/80 hover:bg-gf-blush/30"
+                }">
+                    <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color:${hex}"></span>
+                    <span>${escapeHTML(name)}</span>
+                </button>`;
+            }).join("");
+
+            colorEl.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    state.filters.color = state.filters.color === btn.dataset.color ? null : btn.dataset.color;
+                    renderFilters();
+                    renderProductsGrid();
+                };
+            });
+
+            document.getElementById("clearFiltersBtn").classList.toggle("hidden", !hasActiveFilters());
+        }
+
+        function renderProductsGrid() {
+            const grid = document.getElementById("productsGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countEl = document.getElementById("resultsCount");
+
+            const q = state.filters.search.trim().toLowerCase();
+            const filtered = state.products.filter(p => {
+                const matchSearch = !q ||
+                    (p.name || "").toLowerCase().includes(q) ||
+                    (p.description || "").toLowerCase().includes(q) ||
+                    (p.category || "").toLowerCase().includes(q);
+                const matchCat = state.filters.category === "Todos" || p.category === state.filters.category;
+                const matchSize = !state.filters.size || (p.sizes || []).includes(state.filters.size);
+                const matchColor = !state.filters.color || (p.colors || []).some(c => c.name === state.filters.color);
+                return matchSearch && matchCat && matchSize && matchColor;
+            });
+
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "peça" : "peças"}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(p => {
+                const cover = (p.images && p.images[0]) || SVG_FALLBACK;
+                const stockInfo = getStockInfo(p);
+                const soldOut = stockInfo.status === "out";
+                const lowStock = stockInfo.status === "low";
+                return `
+                    <article data-open-prod="${p.id}" class="group bg-white rounded-3xl border border-gf-nude/80 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col cursor-pointer">
+                        <div class="relative aspect-[4/5] bg-gf-nude/30 overflow-hidden">
+                            <img src="${cover}" alt="${escapeHTML(p.name)}" loading="lazy" onerror="this.src='${SVG_FALLBACK}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${soldOut ? "opacity-65 grayscale-[30%]" : ""}">
+                            ${soldOut ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-gf-black/85 text-white text-[10px] font-bold tracking-wider uppercase">ESGOTADO</span>` : ""}
+                            ${lowStock ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-amber-500/95 text-white text-[10px] font-bold tracking-wider uppercase shadow-sm">${stockInfo.qty === 1 ? "ÚLTIMA PEÇA" : "ÚLTIMAS PEÇAS"}</span>` : ""}
+                            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/85 backdrop-blur-xs text-[10px] font-semibold text-gf-black/80">${escapeHTML(p.category)}</span>
+                        </div>
+                        <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                            <div>
+                                <h3 class="font-semibold text-xs sm:text-sm text-gf-black leading-snug line-clamp-2">${escapeHTML(p.name)}</h3>
+                                <p class="font-bold text-sm sm:text-base text-gf-black mt-1">${formatBRL(p.price)}</p>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${(p.colors || []).slice(0, 5).map(c => `<span title="${escapeHTML(c.name)}" class="w-4 h-4 rounded-full border border-black/15" style="background-color:${c.hex}"></span>`).join("")}
+                                </div>
+                                <button type="button" class="w-full min-h-[38px] py-2 px-3 rounded-full text-xs font-semibold transition ${
+                                    soldOut
+                                        ? "bg-gf-nude/60 text-gf-black/50"
+                                        : "bg-gf-blush/80 hover:bg-gf-mauve hover:text-white text-gf-black"
+                                }">
+                                    ${soldOut ? "Indisponível" : "Ver detalhes"}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            grid.querySelectorAll("[data-open-prod]").forEach(card => {
+                card.onclick = () => openProductModal(card.dataset.openProd);
+            });
+        }
+
+        /* ===================================================================
+           7. MODAL DE DETALHES DO PRODUTO
+           =================================================================== */
+        function openProductModal(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            state.selectedProduct = product;
+            state.selectedColor = (product.colors && product.colors.length === 1) ? product.colors[0] : null;
+            state.selectedSize = (product.sizes && product.sizes.length === 1) ? product.sizes[0] : null;
+
+            const images = (product.images && product.images.length) ? product.images : [SVG_FALLBACK];
+            const mainImg = document.getElementById("modalMainImage");
+            mainImg.src = images[0];
+            mainImg.alt = product.name;
+            mainImg.onerror = () => { mainImg.src = SVG_FALLBACK; };
+
+            document.getElementById("modalProductCategory").textContent = product.category || "GymFit";
+            document.getElementById("modalProductName").textContent = product.name;
+            document.getElementById("modalProductPrice").textContent = formatBRL(product.price);
+            document.getElementById("modalProductDesc").textContent = product.description || "";
+
+            const stockInfo = getStockInfo(product);
+            const soldOut = stockInfo.status === "out";
+            const lowStock = stockInfo.status === "low";
+            document.getElementById("modalSoldOutBadge").classList.toggle("hidden", !soldOut);
+            const lowStockBadge = document.getElementById("modalLowStockBadge");
+            lowStockBadge.classList.toggle("hidden", !lowStock);
+            if (lowStock) {
+                lowStockBadge.textContent = stockInfo.qty === 1 ? "ÚLTIMA PEÇA" : `ÚLTIMAS ${stockInfo.qty} PEÇAS`;
+            }
+
+            // Miniaturas da Galeria
+            const thumbsEl = document.getElementById("modalThumbnails");
+            thumbsEl.innerHTML = images.length > 1 ? images.map((src, idx) => `
+                <button type="button" data-thumb="${idx}" class="w-14 h-16 rounded-xl overflow-hidden border-2 ${idx === 0 ? "border-gf-mauve" : "border-gf-nude"} shrink-0 transition">
+                    <img src="${src}" onerror="this.src='${SVG_FALLBACK}'" class="w-full h-full object-cover">
+                </button>
+            `).join("") : "";
+
+            thumbsEl.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    const idx = Number(btn.dataset.thumb);
+                    mainImg.src = images[idx];
+                    thumbsEl.querySelectorAll("button").forEach((b, i) => {
+                        b.classList.toggle("border-gf-mauve", i === idx);
+                        b.classList.toggle("border-gf-nude", i !== idx);
+                    });
+                };
+            });
+
+            renderModalSelectors();
+
+            // Reseta tabela de medidas fechada
+            document.getElementById("sizeGuideContent").classList.add("hidden");
+            document.getElementById("sizeGuideChevron").classList.remove("rotate-180");
+
+            const addBtn = document.getElementById("addToCartBtn");
+            addBtn.disabled = soldOut;
+            addBtn.textContent = soldOut ? "Produto Esgotado" : "Adicionar à Sacola";
+
+            document.getElementById("productModal").classList.remove("hidden");
+        }
+
+        function renderModalSelectors() {
+            const p = state.selectedProduct;
+            if (!p) return;
+
+            document.getElementById("selectedColorLabel").textContent = state.selectedColor ? state.selectedColor.name : "Selecione";
+            const colorsEl = document.getElementById("modalColors");
+            colorsEl.innerHTML = (p.colors || []).map((c, idx) => {
+                const selected = state.selectedColor && state.selectedColor.name === c.name;
+                return `<button type="button" data-mcolor="${idx}" title="${escapeHTML(c.name)}" class="w-9 h-9 rounded-full p-0.5 transition ${
+                    selected ? "ring-2 ring-gf-mauve ring-offset-2" : "border border-gf-nude"
+                }">
+                    <span class="block w-full h-full rounded-full border border-black/15" style="background-color:${c.hex}"></span>
+                </button>`;
+            }).join("");
+
+            colorsEl.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    state.selectedColor = p.colors[Number(btn.dataset.mcolor)];
+                    renderModalSelectors();
+                };
+            });
+
+            document.getElementById("selectedSizeLabel").textContent = state.selectedSize || "Selecione";
+            const sizesEl = document.getElementById("modalSizes");
+            sizesEl.innerHTML = (p.sizes || []).map(sz => {
+                const selected = state.selectedSize === sz;
+                return `<button type="button" data-msize="${sz}" class="min-w-[44px] min-h-[42px] px-3 rounded-xl text-xs font-semibold transition ${
+                    selected
+                        ? "bg-gf-mauve text-white shadow-sm"
+                        : "bg-white text-gf-black border border-gf-nude hover:bg-gf-blush/40"
+                }">${sz}</button>`;
+            }).join("");
+
+            sizesEl.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    state.selectedSize = btn.dataset.msize;
+                    renderModalSelectors();
+                };
+            });
+        }
+
+        function addToCart() {
+            const p = state.selectedProduct;
+            const availableStock = getProductStock(p);
+            if (!p || availableStock <= 0) return;
+            if (!state.selectedColor) return showToast("Selecione uma cor antes de adicionar.", "error");
+            if (!state.selectedSize) return showToast("Selecione um tamanho antes de adicionar.", "error");
+
+            const qtyAlreadyInCart = state.cart
+                .filter(item => item.productId === p.id)
+                .reduce((sum, item) => sum + item.qty, 0);
+            if (qtyAlreadyInCart >= availableStock) {
+                return showToast(`Temos apenas ${availableStock} unidade(s) desta peça em estoque.`, "error");
+            }
+
+            const key = `${p.id}__${state.selectedColor.name}__${state.selectedSize}`;
+            const existing = state.cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({
+                    key,
+                    productId: p.id,
+                    name: p.name,
+                    price: Number(p.price),
+                    color: state.selectedColor.name,
+                    colorHex: state.selectedColor.hex,
+                    size: state.selectedSize,
+                    image: (p.images && p.images[0]) || SVG_FALLBACK,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            renderCart();
+            document.getElementById("productModal").classList.add("hidden");
+            showToast("Peça adicionada à sacola!", "success");
+            openCartDrawer();
+        }
+
+        /* ===================================================================
+           8. CARRINHO LOCAL, CUPONS E CHECKOUT WHATSAPP
+           =================================================================== */
+        function saveCart() {
+            localStorage.setItem("gymfit_cart", JSON.stringify(state.cart));
+        }
+
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById("cartDrawerOverlay").classList.remove("hidden");
+        }
+
+        function closeCartDrawer() {
+            document.getElementById("cartDrawerOverlay").classList.add("hidden");
+        }
+
+        function calculateCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            let discount = 0;
+            if (state.appliedCoupon && subtotal > 0) {
+                if (state.appliedCoupon.type === "percent") {
+                    discount = subtotal * (Number(state.appliedCoupon.value) / 100);
+                } else {
+                    discount = Math.min(subtotal, Number(state.appliedCoupon.value));
+                }
+            }
+            const total = Math.max(0, subtotal - discount);
+            return { subtotal, discount, total };
+        }
+
+        function renderCart() {
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const badge = document.getElementById("cartBadge");
+            badge.textContent = totalItems;
+            badge.classList.toggle("hidden", totalItems === 0);
+            document.getElementById("drawerItemCount").textContent = totalItems;
+
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 px-4">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gf-blush/60 flex items-center justify-center text-gf-mauve">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <p class="font-semibold text-sm text-gf-black">Sua sacola está vazia</p>
+                        <p class="text-xs text-gf-black/60 mt-1">Explore nossa coleção e escolha suas peças favoritas.</p>
+                    </div>
+                `;
+                footer.classList.add("hidden");
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            container.innerHTML = state.cart.map((item, idx) => `
+                <div class="bg-white p-3 rounded-2xl border border-gf-nude flex gap-3 shadow-xs">
+                    <img src="${item.image}" onerror="this.src='${SVG_FALLBACK}'" class="w-16 h-20 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-semibold text-xs text-gf-black leading-snug line-clamp-2">${escapeHTML(item.name)}</h4>
+                            <button type="button" data-cart-rm="${idx}" aria-label="Remover item" class="text-gf-black/40 hover:text-red-500 text-sm leading-none p-1">✕</button>
+                        </div>
+                        <p class="text-[11px] text-gf-black/65 flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2.5 h-2.5 rounded-full border border-black/15 inline-block" style="background-color:${item.colorHex || "#A47C80"}"></span>
+                            <span>${escapeHTML(item.color)} • Tam <strong>${escapeHTML(item.size)}</strong></span>
+                        </p>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="font-bold text-xs text-gf-mauve">${formatBRL(item.price * item.qty)}</span>
+                            <div class="flex items-center gap-1.5 bg-gf-offwhite border border-gf-nude rounded-full px-1.5 py-0.5">
+                                <button type="button" data-cart-dec="${idx}" class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs hover:bg-gf-blush/60">-</button>
+                                <span class="text-xs font-semibold min-w-[18px] text-center">${item.qty}</span>
+                                <button type="button" data-cart-inc="${idx}" class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs hover:bg-gf-blush/60">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            container.querySelectorAll("[data-cart-inc]").forEach(b => {
+                b.onclick = () => {
+                    const item = state.cart[Number(b.dataset.cartInc)];
+                    const prod = state.products.find(p => p.id === item.productId);
+                    const maxStock = prod ? getProductStock(prod) : 99;
+                    const totalInCart = state.cart
+                        .filter(i => i.productId === item.productId)
+                        .reduce((sum, i) => sum + i.qty, 0);
+                    if (totalInCart >= maxStock) {
+                        return showToast(`Limite de estoque atingido (${maxStock} un.).`, "error");
+                    }
+                    item.qty += 1;
+                    saveCart();
+                    renderCart();
+                };
+            });
+            container.querySelectorAll("[data-cart-dec]").forEach(b => {
+                b.onclick = () => {
+                    const idx = Number(b.dataset.cartDec);
+                    if (state.cart[idx].qty > 1) state.cart[idx].qty -= 1;
+                    else state.cart.splice(idx, 1);
+                    saveCart();
+                    renderCart();
+                };
+            });
+            container.querySelectorAll("[data-cart-rm]").forEach(b => {
+                b.onclick = () => { state.cart.splice(Number(b.dataset.cartRm), 1); saveCart(); renderCart(); };
+            });
+
+            const { subtotal, discount, total } = calculateCartTotals();
+            document.getElementById("cartSubtotal").textContent = formatBRL(subtotal);
+            document.getElementById("cartDiscountRow").classList.toggle("hidden", discount <= 0);
+            document.getElementById("cartDiscount").textContent = `- ${formatBRL(discount)}`;
+            document.getElementById("cartTotal").textContent = formatBRL(total);
+        }
+
+        function applyCoupon() {
+            const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
+            const fbBox = document.getElementById("couponFeedback");
+            const fbText = document.getElementById("couponFeedbackText");
+            const rmBtn = document.getElementById("removeCouponBtn");
+
+            if (!code) return;
+            const found = state.coupons.find(c => c.code.toUpperCase() === code && c.active);
+
+            fbBox.classList.remove("hidden");
+            if (found) {
+                state.appliedCoupon = found;
+                const descLabel = found.type === "percent" ? `${found.value}% OFF` : `${formatBRL(found.value)} OFF`;
+                fbText.textContent = `Cupom ${found.code} aplicado (${descLabel})`;
+                fbText.className = "text-emerald-700 font-semibold";
+                rmBtn.classList.remove("hidden");
+                renderCart();
+                showToast("Cupom aplicado com sucesso!", "success");
+            } else {
+                state.appliedCoupon = null;
+                fbText.textContent = "Cupom inválido ou expirado.";
+                fbText.className = "text-red-600 font-medium";
+                rmBtn.classList.add("hidden");
+                renderCart();
+            }
+        }
+
+        async function handleCheckout() {
+            if (state.cart.length === 0) return;
+
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let suffix = "";
+            for (let i = 0; i < 4; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+            const year = new Date().getFullYear();
+            const code = `GF-${year}-${suffix}`;
+
+            const { subtotal, discount, total } = calculateCartTotals();
+            const now = new Date();
+            const order = {
+                code,
+                createdAt: now.getTime(),
+                dateFormatted: now.toLocaleString("pt-BR"),
+                items: state.cart.map(i => ({
+                    productId: i.productId,
+                    name: i.name,
+                    price: i.price,
+                    color: i.color,
+                    size: i.size,
+                    qty: i.qty
+                })),
+                coupon: state.appliedCoupon ? state.appliedCoupon.code : null,
+                discount,
+                subtotal,
+                total,
+                status: "Novo"
+            };
+
+            try {
+                await saveOrderData(order);
+            } catch (err) {
+                console.error("Erro ao salvar pedido:", err);
+                showToast("Erro ao registrar pedido. Tente novamente.", "error");
+                return;
+            }
+
+            const itemsSummary = order.items
+                .map(i => `${i.qty}x ${i.name} (Cor: ${i.color}, Tam: ${i.size})`)
+                .join("; ");
+            const couponSummary = order.coupon ? ` | Cupom: ${order.coupon} (-${formatBRL(order.discount)})` : "";
+            const message = `Oi, quero finalizar minha compra! Código do pedido: ${order.code}. Resumo: ${itemsSummary}${couponSummary} | Total: ${formatBRL(order.total)}.`;
+            const waNumber = (APP_CONFIG.WHATSAPP_NUMBER || "").replace(/\D/g, "");
+            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+            document.getElementById("confirmOrderCode").textContent = order.code;
+            document.getElementById("whatsappRedirectLink").href = waUrl;
+
+            // Limpa carrinho após salvar pedido
+            state.cart = [];
+            state.appliedCoupon = null;
+            document.getElementById("couponInput").value = "";
+            document.getElementById("couponFeedback").classList.add("hidden");
+            saveCart();
+            renderCart();
+            closeCartDrawer();
+
+            document.getElementById("orderConfirmModal").classList.remove("hidden");
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        /* ===================================================================
+           9. PAINEL ADMINISTRATIVO (LOGIN, PEDIDOS, PEÇAS E CUPONS)
+           =================================================================== */
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const idVal = document.getElementById("adminIdInput").value.trim();
+            const passVal = document.getElementById("adminPassInput").value;
+            const errEl = document.getElementById("adminLoginError");
+            errEl.classList.add("hidden");
+
+            if (APP_CONFIG.ADMIN_AUTH.useFirebaseAuth && auth) {
+                try {
+                    await signInWithEmailAndPassword(auth, idVal, passVal);
+                    setAdminLoggedIn(true);
+                } catch (err) {
+                    errEl.textContent = "E-mail ou senha inválidos no Firebase Auth.";
+                    errEl.classList.remove("hidden");
+                }
+            } else {
+                const expectedUser = APP_CONFIG.ADMIN_AUTH.localUser || "admin";
+                if (idVal === expectedUser && passVal === APP_CONFIG.ADMIN_AUTH.localPass) {
+                    setAdminLoggedIn(true);
+                } else {
+                    errEl.textContent = "ID ou senha incorretos.";
+                    errEl.classList.remove("hidden");
+                }
+            }
+        }
+
+        function setAdminLoggedIn(logged) {
+            state.adminLoggedIn = logged;
+            document.getElementById("adminLoginView").classList.toggle("hidden", logged);
+            document.getElementById("adminDashboardView").classList.toggle("hidden", !logged);
+            document.getElementById("adminLogoutBtn").classList.toggle("hidden", !logged);
+            if (logged) {
+                updateOrdersBadgeAndList();
+                renderAdminProducts();
+                renderAdminCoupons();
+                renderAdminSettings();
+            }
+        }
+
+        function updateOrdersBadgeAndList() {
+            const newCount = state.orders.filter(o => o.status === "Novo").length;
+            const badge = document.getElementById("newOrdersBadge");
+            badge.textContent = newCount;
+            badge.classList.toggle("hidden", newCount === 0);
+
+            if (state.adminLoggedIn && newCount > state.lastNewOrdersCount) {
+                showToast(`Novo pedido recebido! (${newCount} pendente${newCount > 1 ? "s" : ""})`, "success");
+            }
+            state.lastNewOrdersCount = newCount;
+            renderAdminOrders();
+        }
+
+        function renderAdminOrders() {
+            // Renderiza chips de filtro por status
+            const statusEl = document.getElementById("orderStatusFilters");
+            statusEl.innerHTML = ORDER_STATUSES.map(st => {
+                const active = state.orderStatusFilter === st;
+                return `<button type="button" data-st-filter="${st}" class="min-h-[34px] px-3 rounded-full text-[11px] font-semibold whitespace-nowrap transition ${
+                    active ? "bg-gf-mauve text-white" : "bg-gf-offwhite text-gf-black/70 border border-gf-nude"
+                }">${st}</button>`;
+            }).join("");
+
+            statusEl.querySelectorAll("button").forEach(b => {
+                b.onclick = () => {
+                    state.orderStatusFilter = b.dataset.stFilter;
+                    renderAdminOrders();
+                };
+            });
+
+            const listEl = document.getElementById("adminOrdersList");
+            const query = (document.getElementById("orderSearchInput").value || "").trim().toUpperCase();
+            const filtered = state.orders.filter(o => {
+                const matchCode = !query || o.code.toUpperCase().includes(query);
+                const matchStatus = state.orderStatusFilter === "Todos" || o.status === state.orderStatusFilter;
+                return matchCode && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-xs text-gf-black/60 py-10 bg-white rounded-2xl border border-gf-nude">Nenhum pedido encontrado.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(o => `
+                <div class="bg-white p-4 rounded-2xl border ${o.status === "Novo" ? "border-gf-mauve ring-1 ring-gf-mauve/30" : "border-gf-nude"} shadow-xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gf-nude/60 pb-2.5">
+                        <div>
+                            <span class="font-bold text-sm text-gf-mauve tracking-wider">${o.code}</span>
+                            <span class="block text-[11px] text-gf-black/55">${o.dateFormatted || ""}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select data-order-status="${o.code}" class="min-h-[38px] px-3 rounded-xl border border-gf-nude bg-gf-offwhite text-xs font-semibold">
+                                ${["Novo", "Em atendimento", "Pago", "Entregue"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                            </select>
+                            <button type="button" data-del-order="${o.code}" title="Excluir pedido" aria-label="Excluir pedido" class="min-h-[38px] px-3 rounded-xl bg-gf-offwhite hover:bg-red-50 border border-gf-nude text-red-600 text-xs font-semibold transition">
+                                Excluir
+                            </button>
+                        </div>
+                    </div>
+                    <ul class="space-y-1 text-xs text-gf-black/85">
+                        ${(o.items || []).map(i => `<li>• <strong>${i.qty}x</strong> ${i.name} — ${i.color}, Tam <strong>${i.size}</strong> (${formatBRL(i.price * i.qty)})</li>`).join("")}
+                    </ul>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gf-nude/60 text-xs">
+                        <span class="text-gf-black/60">${o.coupon ? `Cupom: <strong>${o.coupon}</strong> (-${formatBRL(o.discount)})` : "Sem cupom"}</span>
+                        <span class="font-bold text-sm text-gf-black">Total: ${formatBRL(o.total)}</span>
+                    </div>
+                </div>
+            `).join("");
+
+            listEl.querySelectorAll("[data-order-status]").forEach(sel => {
+                sel.onchange = async () => {
+                    await updateOrderStatusData(sel.dataset.orderStatus, sel.value);
+                    showToast(`Status atualizado para "${sel.value}"`, "success");
+                };
+            });
+
+            listEl.querySelectorAll("[data-del-order]").forEach(btn => {
+                btn.onclick = async () => {
+                    const code = btn.dataset.delOrder;
+                    if (await customConfirm(`Deseja realmente excluir o pedido ${code}?`)) {
+                        await deleteOrderData(code);
+                        showToast(`Pedido ${code} excluído.`, "success");
+                    }
+                };
+            });
+        }
+
+        // CRUD DE PEÇAS NO ADMIN
+        function renderAdminProducts() {
+            const listEl = document.getElementById("adminProductsList");
+            const searchEl = document.getElementById("adminProductSearchInput");
+            const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+            const items = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
+
+            if (!items.length) {
+                listEl.innerHTML = `<p class="text-center text-xs text-gf-black/60 py-8 bg-white rounded-2xl border border-gf-nude">Nenhuma peça encontrada.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = items.map(p => {
+                const img = (p.images && p.images[0]) || SVG_FALLBACK;
+                const stockInfo = getStockInfo(p);
+                return `
+                    <div class="bg-white p-3.5 rounded-2xl border border-gf-nude flex items-center gap-3 shadow-xs">
+                        <img src="${img}" onerror="this.src='${SVG_FALLBACK}'" class="w-14 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-semibold text-xs sm:text-sm text-gf-black truncate">${escapeHTML(p.name)}</h4>
+                            <p class="text-xs font-bold text-gf-mauve">${formatBRL(p.price)} • <span class="font-normal text-gf-black/60">${escapeHTML(p.category)}</span></p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <div class="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 ${stockInfo.badgeClass}">
+                                    <button type="button" data-stock-dec="${p.id}" aria-label="Diminuir estoque" class="w-6 h-6 rounded-full bg-white/70 hover:bg-white text-gf-black font-bold text-xs flex items-center justify-center">-</button>
+                                    <span class="px-1.5 text-[11px] font-semibold whitespace-nowrap">${stockInfo.label}</span>
+                                    <button type="button" data-stock-inc="${p.id}" aria-label="Aumentar estoque" class="w-6 h-6 rounded-full bg-white/70 hover:bg-white text-gf-black font-bold text-xs flex items-center justify-center">+</button>
+                                </div>
+                                <button type="button" data-edit-prod="${p.id}" class="min-h-[34px] px-3 rounded-full bg-gf-blush/70 text-gf-black text-[11px] font-semibold">Editar</button>
+                                <button type="button" data-del-prod="${p.id}" class="min-h-[34px] px-3 rounded-full bg-gf-offwhite text-red-600 text-[11px] font-semibold">Excluir</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            listEl.querySelectorAll("[data-stock-dec]").forEach(btn => {
+                btn.onclick = async () => {
+                    const prod = state.products.find(p => p.id === btn.dataset.stockDec);
+                    if (!prod) return;
+                    const newStock = Math.max(0, getProductStock(prod) - 1);
+                    await saveProductData({ ...prod, stock: newStock, inStock: newStock > 0 });
+                    showToast(`Estoque atualizado: ${getStockInfo({ stock: newStock }).label}`);
+                };
+            });
+
+            listEl.querySelectorAll("[data-stock-inc]").forEach(btn => {
+                btn.onclick = async () => {
+                    const prod = state.products.find(p => p.id === btn.dataset.stockInc);
+                    if (!prod) return;
+                    const newStock = getProductStock(prod) + 1;
+                    await saveProductData({ ...prod, stock: newStock, inStock: newStock > 0 });
+                    showToast(`Estoque atualizado: ${getStockInfo({ stock: newStock }).label}`);
+                };
+            });
+
+            listEl.querySelectorAll("[data-edit-prod]").forEach(btn => {
+                btn.onclick = () => openProductForm(state.products.find(p => p.id === btn.dataset.editProd));
+            });
+
+            listEl.querySelectorAll("[data-del-prod]").forEach(btn => {
+                btn.onclick = async () => {
+                    if (await customConfirm("Deseja realmente excluir esta peça?")) {
+                        await deleteProductData(btn.dataset.delProd);
+                        showToast("Peça excluída.", "success");
+                    }
+                };
+            });
+        }
+
+        function populateProductCategorySelect(currentValue = null) {
+            const sel = document.getElementById("prodCategory");
+            if (!sel) return;
+            const prev = currentValue !== null ? currentValue : sel.value;
+            const options = [...state.categories];
+            if (prev && !options.includes(prev)) options.push(prev);
+            sel.innerHTML = options.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join("");
+            if (prev && options.includes(prev)) sel.value = prev;
+        }
+
+        function openProductForm(product = null) {
+            const form = document.getElementById("productForm");
+            form.classList.remove("hidden");
+            document.getElementById("productFormTitle").textContent = product ? "Editar Peça" : "Cadastrar Nova Peça";
+            document.getElementById("editProductId").value = product ? product.id : "";
+            document.getElementById("prodName").value = product ? product.name : "";
+            document.getElementById("prodPrice").value = product ? product.price : "";
+            populateProductCategorySelect(product ? product.category : (state.categories[0] || "Conjunto"));
+            document.getElementById("prodStock").value = product ? getProductStock(product) : 10;
+            document.getElementById("prodDesc").value = product ? (product.description || "") : "";
+
+            // Tamanhos
+            const sizesBox = document.getElementById("prodSizesContainer");
+            const selectedSizes = product ? (product.sizes || []) : ["P", "M", "G"];
+            sizesBox.innerHTML = ALL_SIZES.map(sz => `
+                <label class="flex items-center gap-1.5 min-h-[38px] px-3 rounded-xl bg-gf-offwhite border border-gf-nude text-xs font-semibold cursor-pointer">
+                    <input type="checkbox" value="${sz}" ${selectedSizes.includes(sz) ? "checked" : ""} class="prod-size-cb accent-gf-mauve">
+                    <span>${sz}</span>
+                </label>
+            `).join("");
+
+            // Cores e Imagens temporárias
+            state.adminEditColors = product ? JSON.parse(JSON.stringify(product.colors || [])) : [{ name: "Blush", hex: "#F6D7D9" }];
+            state.adminEditImages = product ? [...(product.images || [])] : [];
+            updateUploadEngineBadge();
+            renderQuickColorPresets();
+            renderFormColors();
+            renderFormImages();
+            form.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function renderQuickColorPresets() {
+            const box = document.getElementById("quickColorPresets");
+            if (!box) return;
+            if (!state.quickColors.length) {
+                box.innerHTML = `<span class="text-[10px] text-gf-black/50">Nenhuma cor rápida cadastrada (configure na aba Categorias & Cores).</span>`;
+                return;
+            }
+            box.innerHTML = `<span class="text-[10px] font-semibold text-gf-black/50 uppercase mr-1">Rápidas:</span>` + state.quickColors.map(c => `
+                <button type="button" data-qname="${escapeHTML(c.name)}" data-qhex="${c.hex}" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white border border-gf-nude text-[10px] font-medium hover:bg-gf-blush/40 transition">
+                    <span class="w-3 h-3 rounded-full border border-black/15" style="background-color:${c.hex}"></span>
+                    <span>${escapeHTML(c.name)}</span>
+                </button>
+            `).join("");
+
+            box.querySelectorAll("button").forEach(btn => {
+                btn.onclick = () => {
+                    if (!state.adminEditColors.some(c => c.name.toLowerCase() === btn.dataset.qname.toLowerCase())) {
+                        state.adminEditColors.push({ name: btn.dataset.qname, hex: btn.dataset.qhex });
+                        renderFormColors();
+                    }
+                };
+            });
+        }
+
+        function renderFormColors() {
+            const el = document.getElementById("prodColorsList");
+            el.innerHTML = state.adminEditColors.map((c, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gf-offwhite border border-gf-nude text-xs">
+                    <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color:${c.hex}"></span>
+                    <span>${c.name}</span>
+                    <button type="button" data-rm-color="${idx}" class="text-red-500 font-bold ml-1">×</button>
+                </span>
+            `).join("");
+            el.querySelectorAll("[data-rm-color]").forEach(b => {
+                b.onclick = () => {
+                    state.adminEditColors.splice(Number(b.dataset.rmColor), 1);
+                    renderFormColors();
+                };
+            });
+        }
+
+        function renderFormImages() {
+            const maxImgs = APP_CONFIG.IMAGE_COMPRESSION.maxImagesPerProduct || 4;
+            document.getElementById("imagesCountBadge").textContent = `${state.adminEditImages.length} / ${maxImgs}`;
+
+            const el = document.getElementById("prodImagesPreview");
+            el.innerHTML = state.adminEditImages.map((src, idx) => {
+                const kb = estimateBase64KB(src);
+                const isCloudinaryUrl = typeof src === "string" && src.includes("res.cloudinary.com");
+                const isCover = idx === 0;
+                const badgeText = isCloudinaryUrl ? "☁️ CDN" : (kb ? `${kb} KB` : "Link");
+                const badgeColor = isCloudinaryUrl ? "text-emerald-700 font-semibold" : "text-gf-black/60 font-medium";
+                return `
+                    <div class="relative w-20 flex flex-col items-center gap-1">
+                        <div class="relative w-20 h-24 rounded-xl overflow-hidden border-2 ${isCover ? "border-gf-mauve" : "border-gf-nude"} bg-white">
+                            <img src="${src}" onerror="this.src='${SVG_FALLBACK}'" class="w-full h-full object-cover">
+                            ${isCover ? `<span class="absolute bottom-0 inset-x-0 bg-gf-mauve/90 text-white text-[9px] font-bold text-center py-0.5 uppercase">Capa</span>` : ""}
+                            <button type="button" data-rm-img="${idx}" aria-label="Remover foto" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-white text-xs flex items-center justify-center">×</button>
+                        </div>
+                        <span class="text-[10px] ${badgeColor}">${badgeText}</span>
+                        ${!isCover ? `<button type="button" data-cover-img="${idx}" class="text-[10px] font-semibold text-gf-mauve underline">Capa</button>` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            el.querySelectorAll("[data-rm-img]").forEach(b => {
+                b.onclick = () => {
+                    state.adminEditImages.splice(Number(b.dataset.rmImg), 1);
+                    renderFormImages();
+                };
+            });
+
+            el.querySelectorAll("[data-cover-img]").forEach(b => {
+                b.onclick = () => {
+                    const idx = Number(b.dataset.coverImg);
+                    const [chosen] = state.adminEditImages.splice(idx, 1);
+                    state.adminEditImages.unshift(chosen);
+                    renderFormImages();
+                    showToast("Foto definida como capa!");
+                };
+            });
+        }
+
+        async function handleImageUpload(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            const maxImgs = APP_CONFIG.IMAGE_COMPRESSION.maxImagesPerProduct || 4;
+            const availableSlots = maxImgs - state.adminEditImages.length;
+
+            if (availableSlots <= 0) {
+                showToast(`Limite de ${maxImgs} fotos por peça atingido.`, "error");
+                e.target.value = "";
+                return;
+            }
+
+            const filesToProcess = files.slice(0, availableSlots);
+            if (files.length > availableSlots) {
+                showToast(`Apenas ${availableSlots} foto(s) adicionada(s) (limite de ${maxImgs} por peça).`);
+            }
+
+            const useCloudinary = isCloudinaryActive();
+            const progBox = document.getElementById("compressionProgress");
+            const progStatus = document.getElementById("compressionStatusText");
+            const progBar = document.getElementById("compressionBar");
+            const progPct = document.getElementById("compressionPercent");
+
+            progStatus.textContent = useCloudinary
+                ? "Comprimindo e enviando para Cloudinary CDN..."
+                : "Comprimindo imagens para o banco gratuito...";
+            progBox.classList.remove("hidden");
+
+            let usedFallback = false;
+
+            for (let i = 0; i < filesToProcess.length; i++) {
+                const file = filesToProcess[i];
+                try {
+                    const { blob, dataUrl } = await compressImageFile(file, useCloudinary);
+                    if (useCloudinary) {
+                        try {
+                            const cdnUrl = await uploadToCloudinary(blob, file.name);
+                            state.adminEditImages.push(cdnUrl);
+                        } catch (cloudErr) {
+                            console.warn("Falha no Cloudinary, usando fallback Base64:", cloudErr);
+                            const localCompressed = await compressImageFile(file, false);
+                            state.adminEditImages.push(localCompressed.dataUrl);
+                            usedFallback = true;
+                        }
+                    } else {
+                        state.adminEditImages.push(dataUrl);
+                    }
+                    const pct = Math.round(((i + 1) / filesToProcess.length) * 100);
+                    progBar.style.width = `${pct}%`;
+                    progPct.textContent = `${pct}%`;
+                } catch (err) {
+                    console.error(err);
+                    showToast("Erro ao processar uma das imagens.", "error");
+                }
+            }
+
+            setTimeout(() => {
+                progBox.classList.add("hidden");
+                progBar.style.width = "0%";
+            }, 400);
+
+            e.target.value = "";
+            renderFormImages();
+
+            if (usedFallback) {
+                showToast("Cloudinary indisponível; foto salva em Base64 comprimido.", "error");
+            } else {
+                showToast(useCloudinary ? "Fotos enviadas para o Cloudinary CDN!" : "Fotos comprimidas e prontas!", "success");
+            }
+        }
+
+        async function handleSaveProduct(e) {
+            e.preventDefault();
+            const sizes = Array.from(document.querySelectorAll(".prod-size-cb:checked")).map(cb => cb.value);
+            if (!sizes.length) return showToast("Selecione pelo menos um tamanho.", "error");
+            if (!state.adminEditColors.length) return showToast("Adicione pelo menos uma cor.", "error");
+
+            const editId = document.getElementById("editProductId").value.trim();
+            const stockQty = Math.max(0, parseInt(document.getElementById("prodStock").value, 10) || 0);
+            const product = {
+                id: editId || `prod_${Date.now()}`,
+                name: document.getElementById("prodName").value.trim(),
+                price: parseFloat(document.getElementById("prodPrice").value) || 0,
+                category: document.getElementById("prodCategory").value,
+                description: document.getElementById("prodDesc").value.trim(),
+                sizes,
+                colors: state.adminEditColors,
+                images: state.adminEditImages.length ? state.adminEditImages : [SVG_FALLBACK],
+                stock: stockQty,
+                inStock: stockQty > 0
+            };
+
+            try {
+                await saveProductData(product);
+                document.getElementById("productForm").classList.add("hidden");
+                showToast(editId ? "Peça atualizada com sucesso!" : "Peça cadastrada com sucesso!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Erro ao salvar peça.", "error");
+            }
+        }
+
+        function renderAdminSettings() {
+            // Lista de Tipos de Peça (Categorias)
+            const catList = document.getElementById("adminCategoriesList");
+            if (catList) {
+                catList.innerHTML = state.categories.map((cat, idx) => `
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gf-offwhite border border-gf-nude text-xs font-medium text-gf-black">
+                        <span>${escapeHTML(cat)}</span>
+                        <button type="button" data-del-cat="${idx}" aria-label="Remover categoria" class="w-5 h-5 rounded-full hover:bg-red-100 text-red-600 font-bold flex items-center justify-center transition">×</button>
+                    </span>
+                `).join("");
+
+                catList.querySelectorAll("[data-del-cat]").forEach(btn => {
+                    btn.onclick = async () => {
+                        if (state.categories.length <= 1) {
+                            return showToast("Mantenha pelo menos um tipo de peça cadastrado.", "error");
+                        }
+                        const idx = Number(btn.dataset.delCat);
+                        const catName = state.categories[idx];
+                        if (await customConfirm(`Remover o tipo "${catName}" dos filtros da loja?`)) {
+                            const updated = state.categories.filter((_, i) => i !== idx);
+                            await saveCategoriesData(updated);
+                            showToast(`Tipo "${catName}" removido.`, "success");
+                        }
+                    };
+                });
+            }
+
+            // Lista de Cores Rápidas
+            const colorList = document.getElementById("adminQuickColorsList");
+            if (colorList) {
+                colorList.innerHTML = state.quickColors.length ? state.quickColors.map((c, idx) => `
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gf-offwhite border border-gf-nude text-xs font-medium text-gf-black">
+                        <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color:${c.hex}"></span>
+                        <span>${escapeHTML(c.name)}</span>
+                        <button type="button" data-del-qcolor="${idx}" aria-label="Remover cor rápida" class="w-5 h-5 rounded-full hover:bg-red-100 text-red-600 font-bold flex items-center justify-center transition">×</button>
+                    </span>
+                `).join("") : `<p class="text-xs text-gf-black/55">Nenhuma cor rápida cadastrada.</p>`;
+
+                colorList.querySelectorAll("[data-del-qcolor]").forEach(btn => {
+                    btn.onclick = async () => {
+                        const idx = Number(btn.dataset.delQcolor);
+                        const colorName = state.quickColors[idx].name;
+                        if (await customConfirm(`Remover a cor rápida "${colorName}"?`)) {
+                            const updated = state.quickColors.filter((_, i) => i !== idx);
+                            await saveQuickColorsData(updated);
+                            showToast(`Cor "${colorName}" removida.`, "success");
+                        }
+                    };
+                });
+            }
+        }
+
+        function renderAdminCoupons() {
+            const listEl = document.getElementById("adminCouponsList");
+            if (!state.coupons.length) {
+                listEl.innerHTML = `<p class="text-center text-xs text-gf-black/60 py-8 bg-white rounded-2xl border border-gf-nude">Nenhum cupom cadastrado.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = state.coupons.map(c => `
+                <div class="bg-white p-4 rounded-2xl border border-gf-nude flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                    <div>
+                        <span class="font-bold text-sm text-gf-mauve tracking-wider">${escapeHTML(c.code)}</span>
+                        <span class="block text-xs text-gf-black/70">Desconto: ${c.type === "percent" ? `${c.value}%` : formatBRL(c.value)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" data-toggle-coup="${c.id}" class="min-h-[36px] px-3.5 rounded-full text-[11px] font-semibold ${
+                            c.active ? "bg-emerald-100 text-emerald-800" : "bg-gf-nude/60 text-gf-black/60"
+                        }">${c.active ? "Ativo" : "Inativo"}</button>
+                        <button type="button" data-del-coup="${c.id}" class="min-h-[36px] px-3 rounded-full bg-gf-offwhite text-red-600 text-[11px] font-semibold">Excluir</button>
+                    </div>
+                </div>
+            `).join("");
+
+            listEl.querySelectorAll("[data-toggle-coup]").forEach(btn => {
+                btn.onclick = async () => {
+                    const coup = state.coupons.find(c => c.id === btn.dataset.toggleCoup);
+                    if (!coup) return;
+                    await saveCouponData({ ...coup, active: !coup.active });
+                    showToast(coup.active ? "Cupom desativado." : "Cupom ativado!");
+                };
+            });
+
+            listEl.querySelectorAll("[data-del-coup]").forEach(btn => {
+                btn.onclick = async () => {
+                    if (await customConfirm("Deseja excluir este cupom?")) {
+                        await deleteCouponData(btn.dataset.delCoup);
+                        showToast("Cupom excluído.", "success");
+                    }
+                };
+            });
+        }
+
+        /* ===================================================================
+           10. EVENT LISTENERS E INICIALIZAÇÃO
+           =================================================================== */
+        document.getElementById("headerSearchBtn").onclick = () => {
+            document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+            setTimeout(() => document.getElementById("searchInput").focus(), 400);
+        };
+
+        document.getElementById("searchInput").oninput = (e) => {
+            state.filters.search = e.target.value;
+            renderFilters();
+            renderProductsGrid();
+        };
+
+        document.getElementById("clearFiltersBtn").onclick = clearAllFilters;
+        document.getElementById("emptyClearBtn").onclick = clearAllFilters;
+
+        // Modal Produto
+        document.getElementById("closeProductModal").onclick = () => document.getElementById("productModal").classList.add("hidden");
+        document.getElementById("productModal").onclick = (e) => {
+            if (e.target.id === "productModal") e.target.classList.add("hidden");
+        };
+        document.getElementById("toggleSizeGuideBtn").onclick = () => {
+            document.getElementById("sizeGuideContent").classList.toggle("hidden");
+            document.getElementById("sizeGuideChevron").classList.toggle("rotate-180");
+        };
+        document.getElementById("addToCartBtn").onclick = addToCart;
+
+        // Carrinho Drawer
+        document.getElementById("openCartBtn").onclick = openCartDrawer;
+        document.getElementById("closeCartBtn").onclick = closeCartDrawer;
+        document.getElementById("cartDrawerOverlay").onclick = (e) => {
+            if (e.target.id === "cartDrawerOverlay") closeCartDrawer();
+        };
+        document.getElementById("applyCouponBtn").onclick = applyCoupon;
+        document.getElementById("removeCouponBtn").onclick = () => {
+            state.appliedCoupon = null;
+            document.getElementById("couponInput").value = "";
+            document.getElementById("couponFeedback").classList.add("hidden");
+            renderCart();
+        };
+        document.getElementById("checkoutBtn").onclick = handleCheckout;
+
+        // Confirmação Pedido
+        document.getElementById("closeOrderConfirmBtn").onclick = () => document.getElementById("orderConfirmModal").classList.add("hidden");
+        document.getElementById("copyOrderCodeBtn").onclick = () => {
+            const code = document.getElementById("confirmOrderCode").textContent;
+            const temp = document.createElement("textarea");
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast("Código copiado!", "success");
+        };
+
+        // Painel Admin
+        document.getElementById("openAdminBtn").onclick = () => document.getElementById("adminModal").classList.remove("hidden");
+        document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").classList.add("hidden");
+        document.getElementById("adminLoginForm").onsubmit = handleAdminLogin;
+        document.getElementById("adminLogoutBtn").onclick = async () => {
+            if (auth) try { await signOut(auth); } catch {}
+            setAdminLoggedIn(false);
+        };
+
+        // Abas Admin
+        document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+            btn.onclick = () => {
+                const tab = btn.dataset.adminTab;
+                document.querySelectorAll(".admin-tab-btn").forEach(b => {
+                    b.classList.remove("border-gf-mauve", "text-gf-mauve");
+                    b.classList.add("border-transparent", "text-gf-black/60");
+                });
+                btn.classList.add("border-gf-mauve", "text-gf-mauve");
+                btn.classList.remove("border-transparent", "text-gf-black/60");
+
+                document.getElementById("adminTabOrders").classList.toggle("hidden", tab !== "orders");
+                document.getElementById("adminTabProducts").classList.toggle("hidden", tab !== "products");
+                document.getElementById("adminTabCoupons").classList.toggle("hidden", tab !== "coupons");
+                document.getElementById("adminTabSettings").classList.toggle("hidden", tab !== "settings");
+            };
+        });
+
+        document.getElementById("orderSearchInput").oninput = renderAdminOrders;
+        document.getElementById("clearOrderSearchBtn").onclick = () => {
+            document.getElementById("orderSearchInput").value = "";
+            renderAdminOrders();
+        };
+
+        // Formulário Peças
+        document.getElementById("adminProductSearchInput").oninput = renderAdminProducts;
+        document.getElementById("showProductFormBtn").onclick = () => openProductForm(null);
+        document.getElementById("cancelProductFormBtn").onclick = () => document.getElementById("productForm").classList.add("hidden");
+        document.getElementById("addColorBtn").onclick = () => {
+            const name = document.getElementById("newColorName").value.trim();
+            const hex = document.getElementById("newColorHex").value;
+            if (!name) return showToast("Digite o nome da cor.", "error");
+            state.adminEditColors.push({ name, hex });
+            document.getElementById("newColorName").value = "";
+            renderFormColors();
+        };
+        document.getElementById("prodImagesInput").onchange = handleImageUpload;
+        document.getElementById("addExternalImageBtn").onclick = () => {
+            const maxImgs = APP_CONFIG.IMAGE_COMPRESSION.maxImagesPerProduct || 4;
+            if (state.adminEditImages.length >= maxImgs) {
+                return showToast(`Limite de ${maxImgs} fotos por peça atingido.`, "error");
+            }
+            const input = document.getElementById("externalImageUrlInput");
+            const url = normalizeExternalImageUrl(input.value);
+            if (!url) return showToast("Cole um link de imagem válido.", "error");
+            state.adminEditImages.push(url);
+            input.value = "";
+            renderFormImages();
+            showToast("Link de imagem adicionado!", "success");
+        };
+        document.getElementById("productForm").onsubmit = handleSaveProduct;
+
+        // Formulário Cupons
+        document.getElementById("couponForm").onsubmit = async (e) => {
+            e.preventDefault();
+            const code = document.getElementById("newCouponCode").value.trim().toUpperCase();
+            const type = document.getElementById("newCouponType").value;
+            const value = parseFloat(document.getElementById("newCouponValue").value);
+            if (!code || !value) return;
+            await saveCouponData({ id: `coup_${Date.now()}`, code, type, value, active: true });
+            e.target.reset();
+            showToast(`Cupom ${code} criado!`, "success");
+        };
+
+        // Formulário Tipos de Peça (Categorias)
+        document.getElementById("categoryForm").onsubmit = async (e) => {
+            e.preventDefault();
+            const input = document.getElementById("newCategoryName");
+            const name = input.value.trim();
+            if (!name) return;
+            if (state.categories.some(c => c.toLowerCase() === name.toLowerCase())) {
+                return showToast("Esse tipo de peça já existe.", "error");
+            }
+            await saveCategoriesData([...state.categories, name]);
+            input.value = "";
+            showToast(`Tipo "${name}" adicionado aos filtros!`, "success");
+        };
+
+        // Formulário Cores Rápidas
+        document.getElementById("quickColorForm").onsubmit = async (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById("newQuickColorName");
+            const hexInput = document.getElementById("newQuickColorHex");
+            const name = nameInput.value.trim();
+            const hex = hexInput.value;
+            if (!name) return;
+            if (state.quickColors.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                return showToast("Essa cor rápida já existe.", "error");
+            }
+            await saveQuickColorsData([...state.quickColors, { name, hex }]);
+            nameInput.value = "";
+            showToast(`Cor rápida "${name}" criada!`, "success");
+        };
+
+        // Inicializa o app
+        initDataSync();
+    </script>
+</body>
+</html>
